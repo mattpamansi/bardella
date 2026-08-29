@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BARDELLA — Precision in Every Detail</title>
+    <meta name="description" content="Soluções em termoplásticos injetados. Desenvolvimento, fabricação e acabamento com precisão industrial.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#0a0a0a',
+                        surface: '#141414',
+                        graphite: '#1a1a1a',
+                        metal: '#2a2a2a',
+                        silver: '#8a8a8a',
+                        white: '#ffffff',
+                        accent: '#b8956a',
+                        'accent-dark': '#8b7355',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --ink: #0a0a0a;
+            --surface: #141414;
+            --graphite: #1a1a1a;
+            --metal: #2a2a2a;
+            --silver: #8a8a8a;
+            --white: #ffffff;
+            --accent: #b8956a;
+        }
+
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--ink);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .display-text {
+            font-weight: 300;
+            letter-spacing: -0.04em;
+            line-height: 0.9;
+        }
+
+        .mono-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .hairline {
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .hairline-strong {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.4s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--accent);
+            transform: translateX(-101%);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 0;
+        }
+
+        .btn-primary:hover::before {
+            transform: translateX(0);
+        }
+
+        .btn-primary:hover {
+            border-color: var(--accent);
+            color: var(--ink);
+        }
+
+        .btn-primary span, .btn-primary svg {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary:hover svg {
+            transform: translateX(4px);
+        }
+
+        .service-item {
+            position: relative;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 3rem 0;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .service-item:last-child {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .service-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(184, 149, 106, 0.03), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            pointer-events: none;
+        }
+
+        .service-item:hover {
+            padding-left: 1.5rem;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .service-item:hover::before {
+            opacity: 1;
+        }
+
+        .service-number {
+            transition: all 0.5s ease;
+        }
+
+        .service-item:hover .service-number {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .process-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-50%);
+        }
+
+        .process-line-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.1s linear;
+        }
+
+        .industry-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--surface);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .industry-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            z-index: 0;
+        }
+
+        .industry-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .industry-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .cert-number {
+            font-size: clamp(4rem, 12vw, 10rem);
+            line-height: 0.8;
+            font-weight: 100;
+            letter-spacing: -0.05em;
+        }
+
+        .canvas-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .text-reveal span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .text-reveal.active span {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .text-reveal.active span:nth-child(1) { transition-delay: 0.1s; }
+        .text-reveal.active span:nth-child(2) { transition-delay: 0.2s; }
+        .text-reveal.active span:nth-child(3) { transition-delay: 0.3s; }
+        .text-reveal.active span:nth-child(4) { transition-delay: 0.4s; }
+
+        .nav-compact {
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .input-field {
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        .file-upload {
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            border-color: var(--accent);
+            background: rgba(184, 149, 106, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .display-text {
+                letter-spacing: -0.02em;
+            }
+        }
+    </style>
+</head>
+<body class="bg-ink text-white">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-6">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-12 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-8 h-8 border border-white/40 rotate-45 group-hover:border-accent transition-colors duration-500"></div>
+                <span class="font-mono text-sm tracking-[0.3em] font-medium">BARDELLA</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#about" class="nav-link mono-text text-silver hover:text-white">QUEM SOMOS</a>
+                <a href="#services" class="nav-link mono-text text-silver hover:text-white">SERVIÇOS</a>
+                <a href="#quality" class="nav-link mono-text text-silver hover:text-white">QUALIDADE</a>
+                <a href="#industries" class="nav-link mono-text text-silver hover:text-white">INDÚSTRIAS</a>
+                <a href="#contact" class="nav-link mono-text text-silver hover:text-white">CONTATO</a>
+            </div>
+
+            <a href="#contact" class="btn-primary hidden md:inline-flex">
+                <span>Solicitar Orçamento</span>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1"/>
+                </svg>
+            </a>
+
+            <button id="mobileMenuBtn" class="md:hidden w-8 h-8 flex flex-col justify-center items-center gap-1.5">
+                <span class="w-5 h-px bg-white"></span>
+                <span class="w-5 h-px bg-white"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 bg-ink hidden flex-col justify-center items-center">
+        <div class="flex flex-col gap-8 text-center">
+            <a href="#about" class="display-text text-5xl font-light text-white mobile-link">Quem Somos</a>
+            <a href="#services" class="display-text text-5xl font-light text-white mobile-link">Serviços</a>
+            <a href="#quality" class="display-text text-5xl font-light text-white mobile-link">Qualidade</a>
+            <a href="#industries" class="display-text text-5xl font-light text-white mobile-link">Indústrias</a>
+            <a href="#contact" class="btn-primary mt-8 mobile-link">
+                <span>Solicitar Orçamento</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center overflow-hidden">
+        <!-- 3D Background -->
+        <div id="heroCanvas" class="canvas-container"></div>
+        
+        <!-- Industrial Image Overlay -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/40 to-ink z-10"></div>
+            <img src="https://images.unsplash.com/photo-1565514020176-db7939850b34?w=1920&q=80" 
+                 alt="Industrial Injection Machine" 
+                 class="w-full h-full object-cover opacity-60">
+        </div>
+
+        <div class="relative z-10 max-w-[1600px] mx-auto px-6 md:px-12 w-full pt-32 pb-20">
+            <div class="grid grid-cols-12 gap-6">
+                <div class="col-span-12 md:col-span-8">
+                    <div class="flex items-center gap-3 mb-8 reveal">
+                        <div class="w-2 h-2 bg-accent rounded-full animate-pulse"></div>
+                        <span class="mono-text text-silver">INDUSTRIAL SYSTEM / 01</span>
+                    </div>
+
+                    <h1 class="display-text text-[12vw] md:text-[10rem] font-light leading-none mb-8">
+                        <div class="text-reveal">
+                            <span class="block">BARDELLA</span>
+                        </div>
+                    </h1>
+
+                    <div class="text-reveal mb-12">
+                        <h2 class="display-text text-4xl md:text-7xl font-light">
+                            <span class="block">PRECISION</span>
+                            <span class="block text-accent">IN EVERY DETAIL.</span>
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row md:items-center gap-6 md:gap-12 reveal">
+                        <p class="mono-text text-silver max-w-md">
+                            SOLUÇÕES EM TERMOPLÁSTICOS INJETADOS<br>
+                            ITUPEVA / SÃO PAULO / BRASIL
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-span-12 md:col-span-4 flex flex-col justify-end items-start md:items-end">
+                    <div class="reveal space-y-4 text-right">
+                        <p class="mono-text text-silver">THERMOPLASTIC INJECTION</p>
+                        <p class="mono-text text-silver">QUALITY MANAGEMENT</p>
+                        <div class="pt-8">
+                            <a href="#services" class="mono-text text-silver hover:text-accent transition-colors inline-flex items-center gap-2">
+                                EXPLORE OUR CAPABILITIES
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1"/>
+                                </svg>
+                            </a>
+                        </div>
+    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="relative py-32 md:py-48 px-6 md:px-12 border-t hairline">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="grid grid-cols-12 gap-6 items-center">
+                <div class="col-span-12 md:col-span-6">
+                    <h2 class="display-text text-[10vw] md:text-8xl font-light leading-none mb-12 reveal">
+                        <span class="block">FROM</span>
+                        <span class="block">IDEA</span>
+                        <span class="block">TO</span>
+                        <span class="block text-accent">PRODUCT.</span>
+                    </h2>
+                </div>
+                <div class="col-span-12 md:col-span-5 md:col-start-8">
+                    <p class="text-lg md:text-xl text-silver/80 leading-relaxed font-light mb-8 reveal">
+                        Desenvolvemos e fabricamos soluções em termoplásticos injetados, combinando tecnologia, qualidade e capacidade produtiva para atender diferentes demandas industriais.
+                    </p>
+                    <div class="reveal">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80" 
+                             alt="Precision Plastic Component" 
+                             class="w-full h-64 object-cover opacity-80">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="relative py-32 md:py-48 px-6 md:px-12 border-t hairline">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="flex items-end justify-between mb-20 md:mb-32 reveal">
+                <div>
+                    <p class="mono-text text-silver mb-6">— 02 / CAPABILITIES</p>
+                    <h2 class="display-text text-5xl md:text-7xl font-light">
+                        OUR<br><span class="text-accent">CAPABILITIES</span>
+                    </h2>
+                </div>
+                <p class="mono-text text-silver hidden md:block">04 CORE SERVICES</p>
+            </div>
+
+            <div class="space-y-0">
+                <div class="service-item grid grid-cols-12 gap-6 items-center group cursor-pointer">
+                    <div class="col-span-2 md:col-span-1">
+                        <span class="service-number mono-text text-4xl text-silver">01</span>
+                    </div>
+                    <div class="col-span-10 md:col-span-4">
+                        <h3 class="display-text text-3xl md:text-5xl font-light mb-4">INJEÇÃO</h3>
+                    </div>
+                    <div class="col-span-12 md:col-span-5 md:col-start-7">
+                        <p class="text-silver/70 leading-relaxed">
+                            Processos de injeção de termoplásticos para produção de componentes e peças industriais com máxima precisão dimensional.
+                        </p>
+                    </div>
+                    <div class="col-span-12 md:col-span-1 md:col-start-12 flex justify-end">
+                        <div class="w-12 h-12 border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="text-accent">
+                                <path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-item grid grid-cols-12 gap-6 items-center group cursor-pointer">
+                    <div class="col-span-2 md:col-span-1">
+                        <span class="service-number mono-text text-4xl text-silver">02</span>
+                    </div>
+                    <div class="col-span-10 md:col-span-4">
+                        <h3 class="display-text text-3xl md:text-5xl font-light mb-4">MONTAGEM</h3>
+                    </div>
+                    <div class="col-span-12 md:col-span-5 md:col-start-7">
+                        <p class="text-silver/70 leading-relaxed">
+                            Montagem e integração de componentes para entrega de soluções completas e prontas para aplicação.
+                        </p>
+                    </div>
+                    <div class="col-span-12 md:col-span-1 md:col-start-12 flex justify-end">
+                        <div class="w-12 h-12 border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="text-accent">
+                                <path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-item grid grid-cols-12 gap-6 items-center group cursor-pointer">
+                    <div class="col-span-2 md:col-span-1">
+                        <span class="service-number mono-text text-4xl text-silver">03</span>
+                    </div>
+                    <div class="col-span-10 md:col-span-4">
+                        <h3 class="display-text text-3xl md:text-5xl font-light mb-4">ACABAMENTO</h3>
+                    </div>
+                    <div class="col-span-12 md:col-span-5 md:col-start-7">
+                        <p class="text-silver/70 leading-relaxed">
+                            Processos de acabamento para garantir qualidade visual e funcional conforme especificações técnicas.
+                        </p>
+                    </div>
+                    <div class="col-span-12 md:col-span-1 md:col-start-12 flex justify-end">
+                        <div class="w-12 h-12 border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="text-accent">
+                                <path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-item grid grid-cols-12 gap-6 items-center group cursor-pointer">
+                    <div class="col-span-2 md:col-span-1">
+                        <span class="service-number mono-text text-4xl text-silver">04</span>
+                    </div>
+                    <div class="col-span-10 md:col-span-4">
+                        <h3 class="display-text text-3xl md:text-5xl font-light mb-4">MOLDES</h3>
+                    </div>
+                    <div class="col-span-12 md:col-span-5 md:col-start-7">
+                        <p class="text-silver/70 leading-relaxed">
+                            Desenvolvimento e utilização de moldes voltados à produção de componentes termoplásticos de alta precisão.
+                        </p>
+                    </div>
+                    <div class="col-span-12 md:col-span-1 md:col-start-12 flex justify-end">
+                        <div class="w-12 h-12 border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="text-accent">
+                                <path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manufacturing Process -->
+    <section class="relative py-32 md:py-48 px-6 md:px-12 border-t hairline">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="mb-20 md:mb-32 reveal">
+                <p class="mono-text text-silver mb-6">— 03 / PRODUCTION</p>
+                <h2 class="display-text text-5xl md:text-7xl font-light">THE<br><span class="text-accent">PROCESS</span></h2>
+            </div>
+
+            <div class="relative">
+                <div class="process-line">
+                    <div class="process-line-fill" id="processLine"></div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-6 gap-8 relative z-10">
+                    <div class="process-step text-center">
+                        <div class="w-12 h-12 mx-auto mb-6 border border-white/20 rounded-full flex items-center justify-center bg-ink">
+                            <span class="mono-text text-accent">01</span>
+                        </div>
+                        <h3 class="display-text text-xl font-light mb-2">DESIGN</h3>
+                        <p class="mono-text text-silver text-xs">ENGINEERING</p>
+                    </div>
+
+                    <div class="process-step text-center">
+                        <div class="w-12 h-12 mx-auto mb-6 border border-white/20 rounded-full flex items-center justify-center bg-ink">
+                            <span class="mono-text text-accent">02</span>
+                        </div>
+                        <h3 class="display-text text-xl font-light mb-2">MOLD</h3>
+                        <p class="mono-text text-silver text-xs">TOOLING</p>
+                    </div>
+
+                    <div class="process-step text-center">
+                        <div class="w-12 h-12 mx-auto mb-6 border border-white/20 rounded-full flex items-center justify-center bg-ink">
+                            <span class="mono-text text-accent">03</span>
+                        </div>
+                        <h3 class="display-text text-xl font-light mb-2">INJECTION</h3>
+                        <p class="mono-text text-silver text-xs">MANUFACTURING</p>
+                    </div>
+
+                    <div class="process-step text-center">
+                        <div class="w-12 h-12 mx-auto mb-6 border border-white/20 rounded-full flex items-center justify-center bg-ink">
+                            <span class="mono-text text-accent">04</span>
+                        </div>
+                        <h3 class="display-text text-xl font-light mb-2">ASSEMBLY</h3>
+                        <p class="mono-text text-silver text-xs">INTEGRATION</p>
+                    </div>
+
+                    <div class="process-step text-center">
+                        <div class="w-12 h-12 mx-auto mb-6 border border-white/20 rounded-full flex items-center justify-center bg-ink">
+                            <span class="mono-text text-accent">05</span>
+                        </div>
+                        <h3 class="display-text text-xl font-light mb-2">FINISHING</h3>
+                        <p class="mono-text text-silver text-xs">QUALITY</p>
+                    </div>
+
+                    <div class="process-step text-center">
+                        <div class="w-12 h-12 mx-auto mb-6 border border-white/20 rounded-full flex items-center justify-center bg-ink">
+                            <span class="mono-text text-accent">06</span>
+                        </div>
+                        <h3 class="display-text text-xl font-light mb-2">QUALITY</h3>
+                        <p class="mono-text text-silver text-xs">CERTIFICATION</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section id="industries" class="relative py-32 md:py-48 px-6 md:px-12 border-t hairline">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="mb-20 md:mb-32 reveal">
+                <p class="mono-text text-silver mb-6">— 04 / SECTORS</p>
+                <h2 class="display-text text-5xl md:text-7xl font-light">
+                    INDUSTRIES<br><span class="text-accent">WE SERVE</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="industry-card p-8 reveal">
+                    <span class="mono-text text-silver mb-4 block">01</span>
+                    <h3 class="display-text text-3xl font-light mb-4">AUTOMOTIVE</h3>
+                    <p class="text-silver/60 text-sm leading-relaxed">Componentes e peças para indústria automotiva com certificação IATF 16949.</p>
+                </div>
+
+                <div class="industry-card p-8 reveal">
+                    <span class="mono-text text-silver mb-4 block">02</span>
+                    <h3 class="display-text text-3xl font-light mb-4">HOME APPLIANCES</h3>
+                    <p class="text-silver/60 text-sm leading-relaxed">Soluções para eletrodomésticos com acabamento premium e durabilidade.</p>
+                </div>
+
+                <div class="industry-card p-8 reveal">
+                    <span class="mono-text text-silver mb-4 block">03</span>
+                    <h3 class="display-text text-3xl font-light mb-4">ELECTRONICS</h3>
+                    <p class="text-silver/60 text-sm leading-relaxed">Componentes eletrônicos e conectores com precisão dimensional.</p>
+                </div>
+
+                <div class="industry-card p-8 reveal">
+                    <span class="mono-text text-silver mb-4 block">04</span>
+                    <h3 class="display-text text-3xl font-light mb-4">CONSTRUCTION</h3>
+                    <p class="text-silver/60 text-sm leading-relaxed">Peças técnicas para construção civil e infraestrutura.</p>
+                </div>
+
+                <div class="industry-card p-8 reveal">
+                    <span class="mono-text text-silver mb-4 block">05</span>
+                    <h3 class="display-text text-3xl font-light mb-4">COMMUNICATION SYSTEMS</h3>
+                    <p class="text-silver/60 text-sm leading-relaxed">Componentes para telecomunicações e redes de dados.</p>
+                </div>
+
+                <div class="industry-card p-8 reveal">
+                    <span class="mono-text text-silver mb-4 block">06</span>
+                    <h3 class="display-text text-3xl font-light mb-4">AUTOMATION</h3>
+                    <p class="text-silver/60 text-sm leading-relaxed">Peças para automação industrial e robótica.</p>
+                </div>
+
+                <div class="industry-card p-8 reveal md:col-span-2 lg:col-span-1">
+                    <span class="mono-text text-silver mb-4 block">07</span>
+                    <h3 class="display-text text-3xl font-light mb-4">TOOLS</h3>
+                    <p class="text-silver/60 text-sm leading-relaxed">Ferramentas e acessórios técnicos de alta resistência.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="relative py-32 md:py-48 px-6 md:px-12 border-t hairline overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1920&q=80" 
+                 alt="Industrial Technology" 
+                 class="w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-[1600px] mx-auto">
+            <div class="grid grid-cols-12 gap-6">
+                <div class="col-span-12 md:col-span-6">
+                    <p class="mono-text text-silver mb-6 reveal">— 05 / TECHNOLOGY</p>
+                    <h2 class="display-text text-5xl md:text-7xl font-light mb-12 reveal">
+                        ENGINEERED<br>WITH<br><span class="text-accent">TECHNOLOGY</span>
+                    </h2>
+                </div>
+                <div class="col-span-12 md:col-span-5 md:col-start-8">
+                    <div class="space-y-6 reveal">
+                        <div class="flex items-center gap-4">
+                            <div class="w-1 h-8 bg-accent"></div>
+                            <span class="mono-text text-silver">PRECISION CONTROL</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-1 h-8 bg-accent"></div>
+                            <span class="mono-text text-silver">PROCESS DATA</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-1 h-8 bg-accent"></div>
+                            <span class="mono-text text-silver">QUALITY ASSURANCE</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-1 h-8 bg-accent"></div>
+                            <span class="mono-text text-silver">AUTOMATED SYSTEMS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quality Section -->
+    <section id="quality" class="relative py-32 md:py-48 px-6 md:px-12 border-t hairline">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="grid grid-cols-12 gap-6 mb-20 reveal">
+                <div class="col-span-12 md:col-span-8">
+                    <h2 class="display-text text-5xl md:text-8xl font-light">
+                        QUALITY<br>IS NOT<br><span class="text-accent">OPTIONAL.</span>
+                    </h2>
+                </div>
+                <div class="col-span-12 md:col-span-4 flex items-end">
+                    <p class="text-silver/70 leading-relaxed">
+                        Produtos fabricados de acordo com sistemas de gestão da qualidade, assegurando consistência dos processos e satisfação dos clientes.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
+                <div class="reveal">
+                    <div class="cert-number text-silver/20">ISO</div>
+                    <div class="cert-number text-accent mt-4">9001</div>
+                    <div class="mono-text text-silver mt-4">2015</div>
+                    <p class="mt-6 text-silver/60 text-sm">Sistema de Gestão da Qualidade</p>
+                </div>
+
+                <div class="reveal">
+                    <div class="cert-number text-silver/20">IATF</div>
+                    <div class="cert-number text-accent mt-4">16949</div>
+                    <div class="mono-text text-silver mt-4">2016</div>
+                    <p class="mt-6 text-silver/60 text-sm">Qualidade Automotiva</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="relative py-24 px-6 md:px-12 border-t hairline">
+        <div class="max-w-[1600px] mx-auto">
+            <p class="mono-text text-silver mb-12 text-center reveal">TECHNOLOGY PARTNERS</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+                <div class="h-16 border border-white/10 flex items-center justify-center grayscale opacity-50 hover:opacity-100 hover:border-accent transition-all duration-500 reveal">
+                    <span class="mono-text text-xs">PARTNER 01</span>
+                </div>
+                <div class="h-16 border border-white/10 flex items-center justify-center grayscale opacity-50 hover:opacity-100 hover:border-accent transition-all duration-500 reveal">
+                    <span class="mono-text text-xs">PARTNER 02</span>
+                </div>
+                <div class="h-16 border border-white/10 flex items-center justify-center grayscale opacity-50 hover:opacity-100 hover:border-accent transition-all duration-500 reveal">
+                    <span class="mono-text text-xs">PARTNER 03</span>
+                </div>
+                <div class="h-16 border border-white/10 flex items-center justify-center grayscale opacity-50 hover:opacity-100 hover:border-accent transition-all duration-500 reveal">
+                    <span class="mono-text text-xs">PARTNER 04</span>
+                </div>
+                <div class="h-16 border border-white/10 flex items-center justify-center grayscale opacity-50 hover:opacity-100 hover:border-accent transition-all duration-500 reveal">
+                    <span class="mono-text text-xs">PARTNER 05</span>
+                </div>
+                <div class="h-16 border border-white/10 flex items-center justify-center grayscale opacity-50 hover:opacity-100 hover:border-accent transition-all duration-500 reveal">
+                    <span class="mono-text text-xs">PARTNER 06</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-32 md:py-48 px-6 md:px-12 border-t hairline">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="grid grid-cols-12 gap-6">
+                <div class="col-span-12 md:col-span-6 mb-12">
+                    <p class="mono-text text-silver mb-6 reveal">— 06 / COMPANY</p>
+                    <h2 class="display-text text-5xl md:text-7xl font-light mb-12 reveal">WHO<br>WE ARE</h2>
+                    <p class="text-silver/70 leading-relaxed mb-8 reveal">
+                        A Bardella é uma empresa industrial especializada em termoplásticos injetados, oferecendo soluções completas desde o desenvolvimento até a produção e acabamento.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 reveal">
+                        <div>
+                            <div class="display-text text-3xl font-light text-accent mb-2">INDUSTRY</div>
+                            <p class="mono-text text-silver text-xs">MANUFACTURING</p>
+                        </div>
+                        <div>
+                            <div class="display-text text-3xl font-light text-accent mb-2">ENGINEERING</div>
+                            <p class="mono-text text-silver text-xs">PRECISION</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=800&q=80" 
+                         alt="Bardella Industrial Facility" 
+                         class="w-full h-96 object-cover opacity-80 reveal">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <section class="relative py-32 md:py-48 px-6 md:px-12 border-t hairline bg-surface">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="mb-20 reveal">
+                <p class="mono-text text-silver mb-6">— 07 / PRODUCTS</p>
+                <h2 class="display-text text-5xl md:text-7xl font-light">
+                    PRECISION<br>IN <span class="text-accent">FORM.</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="reveal group">
+                    <div class="aspect-square bg-ink flex items-center justify-center mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1611162618071-a392f37ec269?w=600&q=80" 
+                             alt="Precision Component" 
+                             class="w-3/4 h-3/4 object-contain opacity-80 group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="mono-text text-silver text-xs space-y-2">
+                        <div>MATERIAL: THERMOPLASTIC</div>
+                        <div>PRECISION: ±0.05mm</div>
+                        <div>FINISH: CLASS A</div>
+                    </div>
+                </div>
+
+                <div class="reveal group">
+                    <div class="aspect-square bg-ink flex items-center justify-center mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1611162617213-7d854dbe5157?w=600&q=80" 
+                             alt="Technical Component" 
+                             class="w-3/4 h-3/4 object-contain opacity-80 group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="mono-text text-silver text-xs space-y-2">
+                        <div>MATERIAL: ENGINEERED PLASTIC</div>
+                        <div>PRECISION: ±0.03mm</div>
+                        <div>APPLICATION: AUTOMOTIVE</div>
+                    </div>
+                </div>
+
+                <div class="reveal group">
+                    <div class="aspect-square bg-ink flex items-center justify-center mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600&q=80" 
+                             alt="Industrial Part" 
+                             class="w-3/4 h-3/4 object-contain opacity-80 group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="mono-text text-silver text-xs space-y-2">
+                        <div>MATERIAL: HIGH PERFORMANCE</div>
+                        <div>PRECISION: ±0.02mm</div>
+                        <div>FINISH: TECHNICAL</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Careers -->
+    <section class="relative py-32 md:py-48 px-6 md:px-12 border-t hairline">
+        <div class="max-w-[1600px] mx-auto text-center">
+            <h2 class="display-text text-4xl md:text-6xl font-light mb-6 reveal">
+                BUILD THE FUTURE<br><span class="text-accent">WITH US.</span>
+            </h2>
+            <p class="text-silver/70 mb-8 reveal">Quer fazer parte da Bardella?</p>
+            <a href="#" class="btn-primary inline-flex reveal">
+                <span>Trabalhe Conosco</span>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-32 md:py-48 px-6 md:px-12 border-t hairline">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="grid grid-cols-12 gap-6 mb-20">
+                <div class="col-span-12 md:col-span-6">
+                    <p class="mono-text text-silver mb-6 reveal">— 08 / CONTACT</p>
+                    <h2 class="display-text text-5xl md:text-7xl font-light reveal">
+                        LET'S BUILD<br>YOUR NEXT<br><span class="text-accent">SOLUTION.</span>
+                    </h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <form class="space-y-6 reveal">
+                    <div>
+                        <label class="mono-text text-silver text-xs block mb-2">NOME</label>
+                        <input type="text" class="input-field w-full px-4 py-3 bg-surface text-white" placeholder="Seu nome">
+                    </div>
+                    <div>
+                        <label class="mono-text text-silver text-xs block mb-2">EMPRESA</label>
+                        <input type="text" class="input-field w-full px-4 py-3 bg-surface text-white" placeholder="Nome da empresa">
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label class="mono-text text-silver text-xs block mb-2">E-MAIL</label>
+                            <input type="email" class="input-field w-full px-4 py-3 bg-surface text-white" placeholder="email@empresa.com">
+                        </div>
+                        <div>
+                            <label class="mono-text text-silver text-xs block mb-2">TELEFONE</label>
+                            <input type="tel" class="input-field w-full px-4 py-3 bg-surface text-white" placeholder="(11) 0000-0000">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="mono-text text-silver text-xs block mb-2">SETOR</label>
+                        <select class="input-field w-full px-4 py-3 bg-surface text-white">
+                            <option>Automotivo</option>
+                            <option>Eletrodomésticos</option>
+                            <option>Eletrônicos</option>
+                            <option>Construção</option>
+                            <option>Telecomunicações</option>
+                            <option>Automação</option>
+                            <option>Outro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="mono-text text-silver text-xs block mb-2">SERVIÇO DE INTERESSE</label>
+                        <select class="input-field w-full px-4 py-3 bg-surface text-white">
+                            <option>Injeção</option>
+                            <option>Montagem</option>
+                            <option>Acabamento</option>
+                            <option>Moldes</option>
+                            <option>Desenvolvimento</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="mono-text text-silver text-xs block mb-2">MENSAGEM</label>
+                        <textarea rows="4" class="input-field w-full px-4 py-3 bg-surface text-white" placeholder="Descreva seu projeto..."></textarea>
+                    </div>
+                    <div>
+                        <label class="mono-text text-silver text-xs block mb-2">ANEXAR ARQUIVO / DESENHO / PROJETO</label>
+                        <div class="file-upload px-4 py-8 text-center cursor-pointer">
+                            <p class="text-silver/60 text-sm mb-2">Arraste arquivos ou clique para selecionar</p>
+                            <p class="mono-text text-silver text-xs">PDF, DWG, STEP, STP</p>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary w-full justify-center mt-8">
+                        <span>Solicitar Orçamento</span>
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                            <path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1"/>
+                        </svg>
+                    </button>
+                </form>
+
+                <div class="space-y-12 reveal">
+                    <div>
+                        <p class="mono-text text-silver mb-4">ENDEREÇO</p>
+                        <p class="text-white leading-relaxed">
+                            Av. Vice Prefeito Hermenegildo Tonolli, 2535<br>
+                            Bairro Santa Fé<br>
+                            Itupeva — SP<br>
+                            CEP 13295-000
+                        </p>
+                    </div>
+                    <div>
+                        <p class="mono-text text-silver mb-4">CONTATO</p>
+                        <p class="text-white leading-relaxed">
+                            (11) 4961-1112<br>
+                            roberto@bardella.ind.br
+                        </p>
+                    </div>
+                    <div>
+                        <p class="mono-text text-silver mb-4">COMERCIAL</p>
+                        <p class="text-white leading-relaxed">
+                            Roberto<br>
+                            roberto@bardella.ind.br
+                        </p>
+                    </div>
+                    <a href="#" class="btn-primary inline-flex">
+                        <span>Como Chegar</span>
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                            <path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="relative py-40 md:py-64 px-6 md:px-12 border-t hairline bg-surface">
+        <div class="max-w-[1600px] mx-auto text-center">
+            <h2 class="display-text text-[12vw] md:text-[10rem] font-light leading-none mb-12 reveal">
+                <span class="block">YOUR</span>
+                <span class="block">NEXT</span>
+                <span class="block text-accent">PROJECT</span>
+                <span class="block">STARTS HERE.</span>
+            </h2>
+            <p class="text-silver/70 text-lg mb-12 max-w-2xl mx-auto reveal">
+                Fale com a Bardella e descubra a solução ideal para sua aplicação.
+            </p>
+            <a href="#contact" class="btn-primary reveal">
+                <span>Falar com a Bardella</span>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative border-t hairline px-6 md:px-12 py-16">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 border border-white/40 rotate-45"></div>
+                        <span class="font-mono text-sm tracking-[0.3em] font-medium">BARDELLA</span>
+                    </div>
+                    <p class="display-text text-2xl font-light mb-4">
+                        THERMOPLASTIC<br>INJECTION SOLUTIONS.
+                    </p>
+                    <p class="mono-text text-silver text-xs">
+                        ITUPEVA — SP / BRAZIL
+                    </p>
+                </div>
+                <div>
+                    <p class="mono-text text-silver mb-6">NAVEGAÇÃO</p>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="text-silver/70 hover:text-white transition-colors text-sm">Quem Somos</a></li>
+                        <li><a href="#services" class="text-silver/70 hover:text-white transition-colors text-sm">Serviços</a></li>
+                        <li><a href="#quality" class="text-silver/70 hover:text-white transition-colors text-sm">Qualidade</a></li>
+                        <li><a href="#industries" class="text-silver/70 hover:text-white transition-colors text-sm">Indústrias</a></li>
+                        <li><a href="#contact" class="text-silver/70 hover:text-white transition-colors text-sm">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="mono-text text-silver mb-6">CONTATO</p>
+                    <ul class="space-y-3">
+                        <li class="text-silver/70 text-sm">(11) 4961-1112</li>
+                        <li class="text-silver/70 text-sm">roberto@bardella.ind.br</li>
+                        <li class="text-silver/70 text-sm mt-6">
+                            <a href="#" class="hover:text-white transition-colors">Trabalhe Conosco</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t hairline flex flex-col md:flex-row justify-between gap-4">
+                <p class="mono-text text-silver text-xs">© 2026 BARDELLA — ALL RIGHTS RESERVED</p>
+                <p class="mono-text text-silver text-xs">ENGINEERED TO PERFORM</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Register ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                navbar.classList.add('nav-compact');
+            } else {
+                navbar.classList.remove('nav-compact');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Mobile menu
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // Reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal, .text-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Process line animation
+        const processSection = document.querySelector('#services + section');
+        const processLine = document.getElementById('processLine');
+        
+        if (processLine) {
+            ScrollTrigger.create({
+                trigger: processSection,
+                start: 'top center',
+                end: 'bottom center',
+                scrub: true,
+                onUpdate: (self) => {
+                    const progress = self.progress * 100;
+                    processLine.style.width = progress + '%';
+                }
+            });
+        }
+
+        // Three.js Hero Animation
+        function initHero3D() {
+            const container = document.getElementById('heroCanvas');
+            if (!container) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 5;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Create industrial geometric structure
+            const geometry = new THREE.IcosahedronGeometry(2, 1);
+            const material = new THREE.MeshBasicMaterial({
+                color: 0xb8956a,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.15
+            });
+            const sphere = new THREE.Mesh(geometry, material);
+            scene.add(sphere);
+
+            // Inner core
+            const coreGeo = new THREE.IcosahedronGeometry(1, 2);
+            const coreMat = new THREE.MeshBasicMaterial({
+                color: 0xffffff,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.05
+            });
+            const core = new THREE.Mesh(coreGeo, coreMat);
+            scene.add(core);
+
+            // Particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 200;
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for(let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.02,
+                color: 0xb8956a,
+                transparent: true,
+                opacity: 0.6
+            });
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            let mouseX = 0;
+            let mouseY = 0;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+
+                sphere.rotation.x += 0.001;
+                sphere.rotation.y += 0.002;
+                
+                core.rotation.x -= 0.002;
+                core.rotation.y -= 0.001;
+
+                particlesMesh.rotation.y += 0.0005;
+
+                sphere.rotation.x += mouseY * 0.001;
+                sphere.rotation.y += mouseX * 0.001;
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        }
+
+        initHero3D();
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // File upload interaction
+        const fileUpload = document.querySelector('.file-upload');
+        if (fileUpload) {
+            fileUpload.addEventListener('click', () => {
+                fileUpload.style.borderColor = '#b8956a';
+                fileUpload.style.background = 'rgba(184, 149, 106, 0.1)';
+                setTimeout(() => {
+                    fileUpload.style.borderColor = '';
+                    fileUpload.style.background = '';
+                }, 300);
+            });
+        }
+    </script>
+</body>
+</html>
