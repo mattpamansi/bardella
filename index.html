@@ -3,28 +3,36 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>BARDELLA — A melhor solução em termoplásticos injetados</title>
+<title>Bardella — Solução sob medida em termoplásticos injetados</title>
 <meta name="description" content="Desenvolvimento e fabricação de produtos em termoplásticos injetados. ISO 9001:2015 / IATF 16949. Itupeva — SP." />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
   :root {
-    --bg: #0a0a0a;
-    --bg-2: #111111;
-    --bg-3: #1a1a1a;
-    --line: #222222;
-    --line-2: #2a2a2a;
-    --text: #ffffff;
-    --text-2: #888888;
-    --text-3: #555555;
-    --text-4: #333333;
-    --accent: #e8823c;
-    --accent-dim: rgba(232, 130, 60, 0.15);
+    --paper: #f1ebe0;
+    --paper-2: #ebe4d5;
+    --paper-3: #e4dcc9;
+    --ink: #1a1a1a;
+    --ink-2: #2a2a2a;
+    --ink-3: #3a3a3a;
+    --ink-deep: #0f0f0f;
+    --panel: #141414;
+    --panel-2: #1c1c1c;
+    --panel-3: #242424;
+    --text: #1a1a1a;
+    --text-2: #5a564d;
+    --text-3: #8a8478;
+    --text-4: #b0a898;
+    --line: rgba(26, 26, 26, 0.12);
+    --line-2: rgba(26, 26, 26, 0.06);
+    --line-panel: rgba(255, 255, 255, 0.08);
+    --accent: #1f5c4f;
+    --accent-2: #2a7a68;
+    --accent-soft: rgba(31, 92, 79, 0.08);
+    --accent-glow: rgba(31, 92, 79, 0.4);
   }
 
   * {
@@ -38,90 +46,91 @@
   html { scroll-behavior: smooth; }
 
   body {
-    background: var(--bg);
+    background: var(--paper);
     color: var(--text);
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 400;
     overflow-x: hidden;
-    cursor: default;
+    position: relative;
   }
 
-  ::selection { background: var(--accent); color: #000; }
+  /* ============ GRAIN TEXTURE ============ */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.15 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Vignette for paper depth */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(26, 26, 26, 0.08) 100%);
+  }
+
+  ::selection { background: var(--accent); color: var(--paper); }
 
   /* ============ TYPOGRAPHY ============ */
-  .font-display {
-    font-family: 'Archivo', 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 0.92;
+  .font-serif {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
   }
 
   .font-mono {
     font-family: 'JetBrains Mono', monospace;
     font-weight: 400;
-    letter-spacing: 0.02em;
   }
 
   .label {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--text-2);
-    font-weight: 400;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
   }
 
-  .label-accent {
+  .label-mark {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .label-panel {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: rgba(255, 255, 255, 0.5);
     font-weight: 500;
-  }
-
-  .label-lg {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-2);
   }
 
   /* ============ LAYOUT ============ */
   .container {
-    max-width: 1600px;
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 0 32px;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
   }
 
   @media (max-width: 768px) {
-    .container { padding: 0 20px; }
-  }
-
-  /* ============ GRID OVERLAY ============ */
-  .grid-overlay {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.4;
-    background-image:
-      linear-gradient(to right, rgba(255,255,255,0.015) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.015) 1px, transparent 1px);
-    background-size: 80px 80px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-  }
-
-  .noise {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0.04;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    .container { padding: 0 24px; }
   }
 
   /* ============ NAVBAR ============ */
@@ -129,7 +138,7 @@
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 100;
-    padding: 24px 32px;
+    padding: 20px 40px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -138,8 +147,8 @@
   }
 
   .navbar.scrolled {
-    padding: 16px 32px;
-    background: rgba(10, 10, 10, 0.85);
+    padding: 14px 40px;
+    background: rgba(241, 235, 224, 0.85);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-bottom-color: var(--line);
@@ -149,20 +158,19 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    font-family: 'Archivo', sans-serif;
-    font-weight: 800;
-    font-size: 15px;
-    letter-spacing: 0.18em;
+    text-decoration: none;
+    color: var(--text);
   }
 
   .logo-mark {
-    width: 28px;
-    height: 28px;
-    border: 1px solid var(--accent);
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--ink);
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: all 0.4s ease;
   }
 
   .logo-mark::before {
@@ -171,6 +179,18 @@
     width: 8px;
     height: 8px;
     background: var(--accent);
+    transition: transform 0.4s ease;
+  }
+
+  .logo:hover .logo-mark::before {
+    transform: rotate(45deg);
+  }
+
+  .logo-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -0.01em;
   }
 
   .nav-links {
@@ -180,10 +200,9 @@
   }
 
   .nav-link {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
     color: var(--text-2);
     text-decoration: none;
     transition: color 0.3s ease;
@@ -192,110 +211,107 @@
 
   .nav-link:hover { color: var(--text); }
 
-  .nav-link::before {
+  .nav-link::after {
     content: '';
     position: absolute;
-    left: -14px;
-    top: 50%;
-    width: 4px;
-    height: 1px;
+    left: 0; bottom: -4px;
+    width: 0; height: 1px;
     background: var(--accent);
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .nav-link:hover::before { opacity: 1; }
+  .nav-link:hover::after { width: 100%; }
 
-  .nav-status {
+  .nav-actions {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-2);
-  }
-
-  .status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 8px var(--accent);
-    animation: pulse 2.4s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-
-  .btn-cta {
-    display: inline-flex;
-    align-items: center;
     gap: 12px;
-    padding: 12px 22px;
+    align-items: center;
+  }
+
+  .btn-outline {
+    padding: 10px 20px;
     background: transparent;
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
     text-decoration: none;
     transition: all 0.3s ease;
     cursor: pointer;
-    position: relative;
-    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
 
-  .btn-cta::before {
-    content: '';
-    position: absolute;
-    inset: 0;
+  .btn-outline:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-primary {
+    padding: 10px 22px;
     background: var(--accent);
-    transform: translateY(101%);
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: 0;
+    border: 1px solid var(--accent);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
 
-  .btn-cta:hover::before { transform: translateY(0); }
-  .btn-cta:hover { color: #000; }
-  .btn-cta span, .btn-cta svg { position: relative; z-index: 1; }
+  .btn-primary:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .btn-primary svg, .btn-outline svg {
+    transition: transform 0.3s ease;
+  }
+
+  .btn-primary:hover svg, .btn-outline:hover svg {
+    transform: translateX(3px);
+  }
 
   .mobile-menu-btn {
     display: none;
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 5px;
     background: none;
-    border: 1px solid var(--line-2);
+    border: 1px solid var(--line);
     cursor: pointer;
   }
 
   .mobile-menu-btn span {
-    width: 14px;
+    width: 16px;
     height: 1px;
-    background: var(--text);
+    background: var(--ink);
     transition: all 0.3s ease;
   }
 
-  @media (max-width: 968px) {
-    .nav-links, .nav-status { display: none; }
+  @media (max-width: 1024px) {
+    .nav-links { display: none; }
     .mobile-menu-btn { display: flex; }
+    .btn-outline { display: none; }
   }
 
   /* ============ MOBILE MENU ============ */
   .mobile-menu {
     position: fixed;
     inset: 0;
-    background: var(--bg);
+    background: var(--paper);
     z-index: 99;
-    padding: 100px 32px 32px;
+    padding: 100px 40px 40px;
     display: none;
     flex-direction: column;
     gap: 24px;
@@ -304,9 +320,9 @@
   .mobile-menu.active { display: flex; }
 
   .mobile-menu a {
-    font-family: 'Archivo', sans-serif;
-    font-size: 32px;
-    font-weight: 600;
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 400;
     color: var(--text);
     text-decoration: none;
     padding: 16px 0;
@@ -315,326 +331,290 @@
 
   /* ============ HERO ============ */
   .hero {
+    padding: 140px 0 80px;
     position: relative;
     min-height: 100vh;
-    overflow: hidden;
-    padding-top: 100px;
+    display: flex;
+    align-items: center;
   }
 
-  .hero-canvas {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-
-  .hero-gradient {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 70% 50%, rgba(232, 130, 60, 0.08) 0%, transparent 50%),
-      linear-gradient(180deg, transparent 0%, rgba(10,10,10,0.4) 60%, var(--bg) 100%);
-    z-index: 1;
-    pointer-events: none;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
   }
 
   .hero-content {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: 1fr 380px;
-    gap: 60px;
-    min-height: calc(100vh - 100px);
-    padding: 40px 32px 60px;
-    max-width: 1600px;
-    margin: 0 auto;
-  }
-
-  .hero-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .hero-top {
     display: flex;
     flex-direction: column;
     gap: 32px;
   }
 
-  .hero-index {
-    display: flex;
+  .hero-label {
+    display: inline-flex;
     align-items: center;
-    gap: 16px;
-  }
-
-  .hero-index-line {
-    width: 40px;
-    height: 1px;
-    background: var(--accent);
+    gap: 10px;
   }
 
   .hero-title {
-    font-family: 'Archivo', sans-serif;
-    font-weight: 800;
-    font-size: clamp(48px, 8vw, 120px);
-    line-height: 0.92;
-    letter-spacing: -0.035em;
-    max-width: 900px;
-  }
-
-  .hero-title .accent {
-    color: var(--accent);
-    display: inline-block;
-  }
-
-  .hero-subtitle {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 16px;
-    color: var(--text-2);
-    max-width: 480px;
-    line-height: 1.6;
+    font-family: 'Fraunces', serif;
     font-weight: 300;
+    font-size: clamp(48px, 6.5vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    font-variation-settings: "opsz" 144;
   }
 
-  .hero-bottom {
+  .hero-title .italic {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .hero-description {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-2);
+    max-width: 520px;
+    font-weight: 300;
+    font-variation-settings: "opsz" 144;
+  }
+
+  .hero-actions {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 32px;
-    padding-top: 40px;
-    border-top: 1px solid var(--line);
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 16px;
   }
 
-  .hero-specs {
+  .hero-meta {
     display: flex;
     gap: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
     flex-wrap: wrap;
   }
 
-  .hero-spec {
+  .hero-meta-item {
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
 
-  .hero-spec-label {
+  .hero-meta-label {
     font-family: 'JetBrains Mono', monospace;
     font-size: 9px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--text-3);
+    font-weight: 500;
   }
 
-  .hero-spec-value {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
+  .hero-meta-value {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 400;
     color: var(--text);
-    letter-spacing: 0.02em;
+    letter-spacing: -0.01em;
   }
 
-  .hero-scroll {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-3);
-  }
-
-  .scroll-line {
-    width: 40px;
-    height: 1px;
-    background: var(--line-2);
+  /* ============ DATA PANEL ============ */
+  .data-panel {
+    background: var(--panel);
+    border-radius: 4px;
+    padding: 28px;
     position: relative;
     overflow: hidden;
+    color: rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 30px 60px -20px rgba(0, 0, 0, 0.3),
+      0 0 0 1px rgba(255, 255, 255, 0.04);
   }
 
-  .scroll-line::after {
+  .data-panel::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--accent);
-    animation: scrollLine 2.5s ease-in-out infinite;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.08;
+    pointer-events: none;
+    mix-blend-mode: overlay;
   }
 
-  @keyframes scrollLine {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-  }
-
-  /* ============ HUD PANEL ============ */
-  .hud-panel {
-    background: rgba(17, 17, 17, 0.4);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--line);
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    height: fit-content;
-    position: sticky;
-    top: 120px;
-  }
-
-  .hud-header {
+  .panel-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line-panel);
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 2;
   }
 
-  .hud-title {
+  .panel-title {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
 
-  .hud-id {
+  .panel-live {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
-    color: var(--text-3);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-2);
   }
 
-  .hud-section {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  .panel-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 8px var(--accent-glow);
+    animation: pulse 2s ease-in-out infinite;
   }
 
-  .hud-section-title {
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+  }
+
+  .panel-section {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 24px;
+  }
+
+  .panel-section:last-child { margin-bottom: 0; }
+
+  .panel-section-label {
     font-family: 'JetBrains Mono', monospace;
     font-size: 9px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--text-3);
-    padding-bottom: 8px;
-    border-bottom: 1px dashed var(--line);
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 12px;
   }
 
-  .hud-row {
+  .chart-container {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--line-panel);
+    border-radius: 2px;
+    padding: 20px;
+    position: relative;
+  }
+
+  .chart-svg {
+    width: 100%;
+    height: 140px;
+    display: block;
+  }
+
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 80px;
+    padding: 12px 0;
+  }
+
+  .bar {
+    flex: 1;
+    background: linear-gradient(to top, var(--accent), var(--accent-2));
+    border-radius: 1px 1px 0 0;
+    position: relative;
+    transition: opacity 0.3s ease;
+    opacity: 0.7;
+  }
+
+  .bar:hover { opacity: 1; }
+
+  .bar-labels {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 8px 0;
+    margin-top: 8px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    transition: all 0.3s ease;
-    cursor: default;
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.1em;
   }
 
-  .hud-row:hover {
-    padding-left: 8px;
-    color: var(--accent);
+  .panel-metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-panel);
+    margin-top: 24px;
   }
 
-  .hud-row-code {
-    color: var(--text-3);
-    font-size: 10px;
-  }
-
-  .hud-row-value {
-    color: var(--text);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .hud-row-indicator {
-    width: 4px;
-    height: 4px;
-    background: var(--accent);
-    border-radius: 50%;
-    margin-right: 8px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .hud-row:hover .hud-row-indicator { opacity: 1; }
-
-  .hud-metric {
+  .metric-info {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: 12px 0;
-    border-top: 1px solid var(--line);
   }
 
-  .hud-metric:first-of-type { border-top: none; }
-
-  .hud-metric-label {
+  .metric-label {
     font-family: 'JetBrains Mono', monospace;
     font-size: 9px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--text-3);
+    color: rgba(255, 255, 255, 0.4);
   }
 
-  .hud-metric-value {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 18px;
-    color: var(--text);
-    font-weight: 500;
-    letter-spacing: 0.02em;
-  }
-
-  .hud-metric-value .unit {
-    font-size: 10px;
-    color: var(--text-3);
-    margin-left: 4px;
-  }
-
-  .hud-footer {
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
+  .metric-value {
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: var(--paper);
+    letter-spacing: -0.02em;
+    line-height: 1;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
+    gap: 4px;
   }
 
-  .hud-footer-text {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-3);
+  .metric-value .unit {
+    font-size: 16px;
+    color: var(--accent-2);
+    font-weight: 400;
   }
 
-  .hud-live {
+  .metric-trend {
     display: flex;
     align-items: center;
     gap: 6px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
+    font-size: 11px;
+    color: var(--accent-2);
+    padding: 6px 10px;
+    background: rgba(31, 92, 79, 0.1);
+    border: 1px solid rgba(31, 92, 79, 0.2);
+    border-radius: 2px;
   }
 
-  @media (max-width: 1100px) {
-    .hero-content {
-      grid-template-columns: 1fr;
-      gap: 40px;
-    }
-    .hud-panel { position: static; }
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero { padding: 120px 0 60px; min-height: auto; }
   }
 
-  @media (max-width: 768px) {
-    .hero { padding-top: 80px; }
-    .hero-content { padding: 24px 20px 40px; }
-    .hero-specs { gap: 24px; }
-    .hero-bottom { flex-direction: column; align-items: flex-start; }
-  }
-
-  /* ============ SECTION BASE ============ */
+  /* ============ SECTIONS ============ */
   section {
-    position: relative;
     padding: 120px 0;
-    border-top: 1px solid var(--line);
+    position: relative;
+    z-index: 2;
   }
 
   @media (max-width: 768px) {
@@ -645,58 +625,48 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-bottom: 80px;
+    margin-bottom: 64px;
     gap: 40px;
   }
 
-  .section-index {
-    display: flex;
+  .section-label {
+    display: inline-flex;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-
-  .section-index-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.14em;
-  }
-
-  .section-index-line {
-    width: 40px;
-    height: 1px;
-    background: var(--line-2);
+    gap: 10px;
+    margin-bottom: 20px;
   }
 
   .section-title {
-    font-family: 'Archivo', sans-serif;
-    font-weight: 700;
-    font-size: clamp(36px, 5vw, 72px);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    max-width: 900px;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 4.5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    max-width: 700px;
+    font-variation-settings: "opsz" 144;
   }
 
-  .section-title .accent { color: var(--accent); }
+  .section-title .italic {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
 
-  .section-meta {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-3);
+  .section-description {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-2);
+    max-width: 400px;
+    font-weight: 300;
     text-align: right;
-    max-width: 280px;
+    font-variation-settings: "opsz" 144;
   }
 
   @media (max-width: 768px) {
-    .section-header {
-      flex-direction: column;
-      align-items: flex-start;
-      margin-bottom: 48px;
-    }
-    .section-meta { text-align: left; max-width: 100%; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 24px; margin-bottom: 48px; }
+    .section-description { text-align: left; }
   }
 
   /* ============ SERVICES ============ */
@@ -708,124 +678,96 @@
     border: 1px solid var(--line);
   }
 
-  .service-module {
-    background: var(--bg);
+  .service-card {
+    background: var(--paper);
     padding: 48px 40px;
     position: relative;
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    overflow: hidden;
     cursor: pointer;
-    min-height: 340px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 24px;
+    min-height: 320px;
   }
 
-  .service-module::before {
+  .service-card::before {
     content: '';
     position: absolute;
     top: 0; left: 0;
     width: 100%;
-    height: 1px;
+    height: 2px;
     background: var(--accent);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .service-module::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 100%, var(--accent-dim), transparent 60%);
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    pointer-events: none;
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-card:hover {
+    background: var(--paper-2);
   }
 
-  .service-module:hover::before { transform: scaleX(1); }
-  .service-module:hover::after { opacity: 1; }
-
-  .service-module:hover {
-    background: var(--bg-2);
+  .service-card:hover .service-icon {
+    transform: rotate(-4deg) scale(1.05);
+    color: var(--accent);
   }
 
-  .service-module:hover .service-num { color: var(--accent); }
-  .service-module:hover .service-arrow {
+  .service-card:hover .service-arrow {
     opacity: 1;
     transform: translateX(0);
     color: var(--accent);
   }
-  .service-module:hover .service-visual { opacity: 0.4; }
 
   .service-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    position: relative;
-    z-index: 2;
   }
 
-  .service-num {
+  .service-number {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
     color: var(--text-3);
-    letter-spacing: 0.14em;
-    transition: color 0.4s ease;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    font-weight: 500;
   }
 
-  .service-num-dot {
-    width: 4px;
-    height: 4px;
-    background: var(--text-3);
-    border-radius: 50%;
-    transition: background 0.4s ease;
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--text-2);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .service-module:hover .service-num-dot { background: var(--accent); }
-
-  .service-status {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    color: var(--text-3);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .service-status-dot {
-    width: 5px;
-    height: 5px;
-    background: var(--accent);
-    border-radius: 50%;
-    opacity: 0.6;
+  .service-icon svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 1;
   }
 
   .service-middle {
-    position: relative;
-    z-index: 2;
-    padding: 40px 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
   .service-name {
-    font-family: 'Archivo', sans-serif;
-    font-weight: 700;
-    font-size: clamp(32px, 4vw, 56px);
-    line-height: 0.95;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1;
     letter-spacing: -0.02em;
-    margin-bottom: 20px;
+    color: var(--text);
+    font-variation-settings: "opsz" 144;
   }
 
   .service-desc {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
-    color: var(--text-2);
     line-height: 1.6;
+    color: var(--text-2);
     max-width: 400px;
     font-weight: 300;
   }
@@ -833,9 +775,9 @@
   .service-bottom {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
-    position: relative;
-    z-index: 2;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
   }
 
   .service-specs {
@@ -853,233 +795,224 @@
   .service-spec-label {
     font-family: 'JetBrains Mono', monospace;
     font-size: 9px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--text-3);
+    font-weight: 500;
   }
 
   .service-spec-value {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
     color: var(--text);
-    letter-spacing: 0.02em;
+    font-weight: 500;
   }
 
   .service-arrow {
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
-    color: var(--text-3);
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
+    color: var(--text-3);
     opacity: 0;
-    transform: translateX(-10px);
+    transform: translateX(-8px);
     transition: all 0.4s ease;
     display: flex;
     align-items: center;
     gap: 8px;
   }
 
-  .service-visual {
-    position: absolute;
-    right: -40px;
-    bottom: -40px;
-    width: 200px;
-    height: 200px;
-    opacity: 0.1;
-    transition: opacity 0.5s ease;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  @media (max-width: 968px) {
+  @media (max-width: 768px) {
     .services-grid { grid-template-columns: 1fr; }
-    .service-module { padding: 32px 24px; min-height: auto; }
+    .service-card { padding: 32px 24px; min-height: auto; }
+    .service-name { font-size: 28px; }
   }
 
-  /* ============ LAB / TECH ============ */
+  /* ============ LAB / SECTORS ============ */
+  .lab-section {
+    background: var(--paper-2);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
   .lab-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 60px;
-  }
-
-  .lab-visual {
-    position: relative;
-    aspect-ratio: 4/5;
-    background: var(--bg-2);
-    overflow: hidden;
-    border: 1px solid var(--line);
-  }
-
-  .lab-visual-inner {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 30% 40%, rgba(232, 130, 60, 0.15), transparent 50%),
-      radial-gradient(circle at 70% 70%, rgba(232, 130, 60, 0.08), transparent 50%),
-      linear-gradient(135deg, var(--bg-2), var(--bg-3));
-  }
-
-  .lab-visual-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, rgba(232, 130, 60, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(232, 130, 60, 0.05) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-
-  .lab-visual-corners {
-    position: absolute;
-    inset: 20px;
-    pointer-events: none;
-  }
-
-  .lab-corner {
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    border: 1px solid var(--accent);
-    opacity: 0.6;
-  }
-
-  .lab-corner.tl { top: 0; left: 0; border-right: none; border-bottom: none; }
-  .lab-corner.tr { top: 0; right: 0; border-left: none; border-bottom: none; }
-  .lab-corner.bl { bottom: 0; left: 0; border-right: none; border-top: none; }
-  .lab-corner.br { bottom: 0; right: 0; border-left: none; border-top: none; }
-
-  .lab-visual-label {
-    position: absolute;
-    top: 32px;
-    left: 32px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    z-index: 2;
-  }
-
-  .lab-visual-data {
-    position: absolute;
-    bottom: 32px;
-    right: 32px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    text-align: right;
-    z-index: 2;
-    line-height: 1.8;
-  }
-
-  .lab-center-element {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 140px;
-    height: 140px;
-    border: 1px solid var(--accent);
-    border-radius: 50%;
-    opacity: 0.3;
-    animation: rotate 20s linear infinite;
-  }
-
-  .lab-center-element::before {
-    content: '';
-    position: absolute;
-    inset: 20px;
-    border: 1px solid var(--accent);
-    border-radius: 50%;
-    opacity: 0.5;
-  }
-
-  .lab-center-element::after {
-    content: '';
-    position: absolute;
-    inset: 40px;
-    background: var(--accent);
-    border-radius: 50%;
-    opacity: 0.4;
-    box-shadow: 0 0 40px var(--accent);
-  }
-
-  @keyframes rotate {
-    from { transform: translate(-50%, -50%) rotate(0deg); }
-    to { transform: translate(-50%, -50%) rotate(360deg); }
+    gap: 80px;
+    align-items: center;
   }
 
   .lab-content {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 32px;
   }
 
   .lab-intro {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Fraunces', serif;
     font-size: 18px;
-    color: var(--text-2);
     line-height: 1.6;
+    color: var(--text-2);
     font-weight: 300;
-    max-width: 500px;
+    font-variation-settings: "opsz" 144;
   }
 
-  .lab-specs {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
+  .lab-intro strong {
+    color: var(--text);
+    font-weight: 500;
   }
 
-  .lab-spec-row {
-    background: var(--bg);
-    padding: 20px 24px;
-    display: grid;
-    grid-template-columns: 80px 1fr auto;
-    gap: 24px;
-    align-items: center;
-    transition: all 0.3s ease;
-  }
-
-  .lab-spec-row:hover {
-    background: var(--bg-2);
-    padding-left: 32px;
-  }
-
-  .lab-spec-row:hover .lab-spec-key { color: var(--accent); }
-
-  .lab-spec-key {
+  .sectors-label {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--text-3);
-    transition: color 0.3s ease;
+    font-weight: 500;
+    margin-bottom: 16px;
   }
 
-  .lab-spec-value {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 14px;
-    color: var(--text);
-    font-weight: 400;
+  .sectors-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
-  .lab-spec-indicator {
+  .sector-pill {
+    padding: 10px 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--text-2);
+    transition: all 0.3s ease;
+    cursor: default;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sector-pill::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .sector-pill:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+  }
+
+  .sector-pill:hover::before {
+    opacity: 1;
+    background: var(--paper);
+  }
+
+  .lab-visual {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--paper-3);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .lab-visual-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lab-circle {
+    position: absolute;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+
+  .lab-circle-1 { width: 80%; height: 80%; }
+  .lab-circle-2 { width: 60%; height: 60%; border-color: var(--accent); opacity: 0.3; }
+  .lab-circle-3 { width: 40%; height: 40%; }
+
+  .lab-center {
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+
+  .lab-crosshair {
+    position: absolute;
+    background: var(--line);
+  }
+
+  .lab-crosshair-h {
+    width: 100%;
+    height: 1px;
+    top: 50%;
+  }
+
+  .lab-crosshair-v {
+    width: 1px;
+    height: 100%;
+    left: 50%;
+  }
+
+  .lab-label {
+    position: absolute;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--accent);
-    letter-spacing: 0.14em;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    font-weight: 500;
   }
 
-  @media (max-width: 968px) {
-    .lab-grid { grid-template-columns: 1fr; gap: 40px; }
-    .lab-visual { aspect-ratio: 1; }
+  .lab-label.tl { top: 24px; left: 24px; }
+  .lab-label.br { bottom: 24px; right: 24px; text-align: right; }
+
+  .lab-data-points {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lab-data-point {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+
+  .lab-data-point::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0.3;
+  }
+
+  @media (max-width: 1024px) {
+    .lab-grid { grid-template-columns: 1fr; gap: 48px; }
+    .lab-visual { aspect-ratio: 4/3; }
   }
 
   /* ============ PARTNERS ============ */
+  .partners-section {
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--line);
+  }
+
   .partners-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -1089,7 +1022,7 @@
   }
 
   .partner-cell {
-    background: var(--bg);
+    background: var(--paper);
     aspect-ratio: 2/1;
     display: flex;
     align-items: center;
@@ -1097,42 +1030,27 @@
     transition: all 0.4s ease;
     cursor: pointer;
     position: relative;
-    overflow: hidden;
   }
-
-  .partner-cell::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--accent-dim);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-  }
-
-  .partner-cell:hover::before { opacity: 1; }
 
   .partner-cell:hover {
-    background: var(--bg-2);
+    background: var(--paper-2);
   }
 
   .partner-cell:hover .partner-name {
     color: var(--accent);
-    opacity: 1;
   }
 
   .partner-name {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 400;
     color: var(--text-3);
-    opacity: 0.5;
-    transition: all 0.4s ease;
-    position: relative;
-    z-index: 1;
+    letter-spacing: -0.01em;
+    transition: color 0.4s ease;
+    font-variation-settings: "opsz" 144;
   }
 
-  @media (max-width: 968px) {
+  @media (max-width: 1024px) {
     .partners-grid { grid-template-columns: repeat(3, 1fr); }
   }
 
@@ -1141,39 +1059,45 @@
   }
 
   /* ============ QUALITY ============ */
-  .quality-block {
-    border: 1px solid var(--line);
-    padding: 60px;
+  .quality-panel {
+    background: var(--panel);
+    border-radius: 4px;
+    padding: 56px;
     position: relative;
-    background: var(--bg-2);
     overflow: hidden;
+    color: rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 30px 60px -20px rgba(0, 0, 0, 0.2),
+      0 0 0 1px rgba(255, 255, 255, 0.04);
   }
 
-  .quality-block::before {
+  .quality-panel::before {
     content: '';
     position: absolute;
-    top: 0; left: 0;
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.08;
+    pointer-events: none;
+    mix-blend-mode: overlay;
   }
 
   .quality-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.2fr 1fr;
     gap: 60px;
-    align-items: center;
+    position: relative;
+    z-index: 2;
   }
 
   .quality-certs {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 32px;
   }
 
   .cert-item {
-    padding: 32px 0;
-    border-top: 1px solid var(--line);
+    padding: 28px 0;
+    border-top: 1px solid var(--line-panel);
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -1183,8 +1107,8 @@
 
   .cert-item:first-child { border-top: none; padding-top: 0; }
 
-  .cert-item:hover { padding-left: 16px; }
-  .cert-item:hover .cert-name { color: var(--accent); }
+  .cert-item:hover { padding-left: 12px; }
+  .cert-item:hover .cert-name { color: var(--accent-2); }
 
   .cert-info {
     display: flex;
@@ -1195,40 +1119,46 @@
   .cert-label {
     font-family: 'JetBrains Mono', monospace;
     font-size: 9px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--text-3);
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 500;
   }
 
   .cert-name {
-    font-family: 'Archivo', sans-serif;
-    font-weight: 700;
-    font-size: clamp(32px, 4vw, 56px);
-    line-height: 0.95;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1;
     letter-spacing: -0.02em;
+    color: var(--paper);
     transition: color 0.4s ease;
+    font-variation-settings: "opsz" 144;
   }
 
   .cert-year {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Fraunces', serif;
     font-size: 48px;
-    color: var(--accent);
-    font-weight: 500;
+    color: var(--accent-2);
+    font-weight: 400;
     line-height: 1;
+    font-style: italic;
+    font-variation-settings: "opsz" 144;
   }
 
   .quality-content {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 28px;
   }
 
   .quality-text {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 16px;
-    color: var(--text-2);
-    line-height: 1.7;
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
     font-weight: 300;
+    font-variation-settings: "opsz" 144;
   }
 
   .quality-features {
@@ -1242,36 +1172,66 @@
     align-items: center;
     gap: 16px;
     padding: 12px 0;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-2);
-    border-bottom: 1px solid var(--line);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+    border-bottom: 1px solid var(--line-panel);
   }
 
   .quality-feature-mark {
-    width: 16px;
+    width: 20px;
     height: 1px;
-    background: var(--accent);
+    background: var(--accent-2);
+    flex-shrink: 0;
   }
 
-  @media (max-width: 968px) {
-    .quality-block { padding: 32px 24px; }
+  .quality-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: var(--accent);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+
+  .quality-cta:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .quality-cta svg {
+    transition: transform 0.3s ease;
+  }
+
+  .quality-cta:hover svg {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 1024px) {
+    .quality-panel { padding: 40px 28px; }
     .quality-grid { grid-template-columns: 1fr; gap: 40px; }
     .cert-item { flex-direction: column; align-items: flex-start; }
   }
 
   /* ============ FOOTER ============ */
   footer {
-    border-top: 1px solid var(--line);
+    background: var(--paper-3);
     padding: 80px 0 40px;
-    background: var(--bg);
+    border-top: 1px solid var(--line);
+    position: relative;
+    z-index: 2;
   }
 
   .footer-top {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
     gap: 60px;
     margin-bottom: 60px;
   }
@@ -1283,23 +1243,29 @@
   }
 
   .footer-tagline {
-    font-family: 'Archivo', sans-serif;
-    font-weight: 600;
-    font-size: 24px;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--text);
     max-width: 320px;
+    font-variation-settings: "opsz" 144;
   }
 
-  .footer-tagline .accent { color: var(--accent); }
+  .footer-tagline .italic {
+    font-style: italic;
+    color: var(--accent);
+  }
 
   .footer-col-title {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--accent);
     margin-bottom: 20px;
+    font-weight: 500;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -1319,8 +1285,8 @@
   }
 
   .footer-link {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
     color: var(--text-2);
     text-decoration: none;
     transition: color 0.3s ease;
@@ -1341,11 +1307,10 @@
   .footer-link:hover::before { color: var(--accent); }
 
   .footer-contact-item {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
     color: var(--text-2);
     line-height: 1.6;
-    letter-spacing: 0.02em;
   }
 
   .footer-contact-item strong {
@@ -1353,6 +1318,38 @@
     font-weight: 500;
     display: block;
     margin-bottom: 4px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .footer-social a {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-2);
+    transition: all 0.3s ease;
+  }
+
+  .footer-social a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--paper);
+  }
+
+  .footer-social svg {
+    width: 14px;
+    height: 14px;
   }
 
   .footer-bottom {
@@ -1368,23 +1365,13 @@
   .footer-bottom-text {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--text-3);
+    font-weight: 500;
   }
 
-  .footer-bottom-status {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-3);
-  }
-
-  @media (max-width: 968px) {
+  @media (max-width: 1024px) {
     .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
   }
 
@@ -1395,7 +1382,7 @@
   /* ============ REVEAL ANIMATION ============ */
   .reveal {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(24px);
     transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -1404,92 +1391,49 @@
     transform: translateY(0);
   }
 
-  .reveal-stagger > * {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
 
-  .reveal-stagger.visible > *:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
-  .reveal-stagger.visible > *:nth-child(2) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
-  .reveal-stagger.visible > *:nth-child(3) { transition-delay: 0.15s; opacity: 1; transform: translateY(0); }
-  .reveal-stagger.visible > *:nth-child(4) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
-  .reveal-stagger.visible > *:nth-child(5) { transition-delay: 0.25s; opacity: 1; transform: translateY(0); }
-  .reveal-stagger.visible > *:nth-child(6) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
-
-  /* ============ CROSSHAIR CURSOR ============ */
-  .crosshair {
-    position: fixed;
-    width: 24px;
-    height: 24px;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    mix-blend-mode: difference;
-  }
-
-  .crosshair::before, .crosshair::after {
-    content: '';
-    position: absolute;
-    background: var(--accent);
-  }
-
-  .crosshair::before {
-    top: 50%;
-    left: 0;
-    width: 100%;
+  /* ============ DIVIDER ============ */
+  .section-divider {
     height: 1px;
-    transform: translateY(-50%);
-  }
-
-  .crosshair::after {
-    left: 50%;
-    top: 0;
-    width: 1px;
-    height: 100%;
-    transform: translateX(-50%);
-  }
-
-  @media (hover: hover) {
-    .crosshair { opacity: 1; }
+    background: var(--line);
+    margin: 0 40px;
   }
 
   @media (max-width: 768px) {
-    .crosshair { display: none; }
+    .section-divider { margin: 0 24px; }
   }
 </style>
 </head>
 <body>
 
-<div class="grid-overlay"></div>
-<div class="noise"></div>
-<div class="crosshair" id="crosshair"></div>
-
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
   <a href="#" class="logo">
     <div class="logo-mark"></div>
-    <span>BARDELLA</span>
+    <span class="logo-text">Bardella</span>
   </a>
 
   <div class="nav-links">
     <a href="#services" class="nav-link">Serviços</a>
     <a href="#lab" class="nav-link">Tecnologia</a>
     <a href="#quality" class="nav-link">Qualidade</a>
+    <a href="#about" class="nav-link">Quem Somos</a>
     <a href="#contact" class="nav-link">Contato</a>
   </div>
 
-  <div class="nav-status">
-    <span class="status-dot"></span>
-    <span>ISO 9001:2015 / IATF 16949</span>
+  <div class="nav-actions">
+    <a href="#careers" class="btn-outline">
+      <span>Trabalhe Conosco</span>
+    </a>
+    <a href="#contact" class="btn-primary">
+      <span>Fale Conosco</span>
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+    </a>
   </div>
-
-  <a href="#contact" class="btn-cta" style="display: none;">
-    <span>Solicitar Orçamento</span>
-    <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5h8M6 2l3 3-3 3" stroke="currentColor" stroke-width="1"/></svg>
-  </a>
 
   <button class="mobile-menu-btn" id="mobileMenuBtn">
     <span></span><span></span>
@@ -1501,158 +1445,176 @@
   <a href="#services">Serviços</a>
   <a href="#lab">Tecnologia</a>
   <a href="#quality">Qualidade</a>
+  <a href="#about">Quem Somos</a>
   <a href="#contact">Contato</a>
-  <a href="#contact" style="color: var(--accent);">Solicitar Orçamento →</a>
+  <a href="#careers">Trabalhe Conosco</a>
 </div>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-canvas" id="heroCanvas"></div>
-  <div class="hero-gradient"></div>
-
-  <div class="hero-content">
-    <div class="hero-left">
-      <div class="hero-top">
-        <div class="hero-index reveal">
-          <div class="hero-index-line"></div>
-          <span class="label-accent">SYS.001 / INJEÇÃO TERMOPLÁSTICA</span>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-label reveal">
+          <span class="label-mark"></span>
+          <span class="label">SOLUÇÕES EM TERMOPLÁSTICOS</span>
         </div>
 
-        <h1 class="hero-title reveal">
-          A melhor solução<br>
+        <h1 class="hero-title reveal reveal-delay-1">
+          Solução sob medida<br>
           em termoplásticos<br>
-          <span class="accent">injetados.</span>
+          <span class="italic">injetados.</span>
         </h1>
 
-        <p class="hero-subtitle reveal">
-          Engenharia de precisão aplicada ao desenvolvimento e fabricação de componentes termoplásticos para os setores mais exigentes da indústria.
+        <p class="hero-description reveal reveal-delay-2">
+          Desenvolvemos e fabricamos componentes termoplásticos com precisão industrial — da engenharia do molde ao acabamento final. Uma operação integrada para os setores mais exigentes.
         </p>
+
+        <div class="hero-actions reveal reveal-delay-3">
+          <a href="#contact" class="btn-primary">
+            <span>Solicitar Orçamento</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+          <a href="#services" class="btn-outline">
+            <span>Nossas Capacidades</span>
+          </a>
+        </div>
+
+        <div class="hero-meta reveal reveal-delay-4">
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Precisão</span>
+            <span class="hero-meta-value">±0.05mm</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Local</span>
+            <span class="hero-meta-value">Itupeva / SP</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Certificação</span>
+            <span class="hero-meta-value">IATF 16949</span>
+          </div>
+        </div>
       </div>
 
-      <div class="hero-bottom reveal">
-        <div class="hero-specs">
-          <div class="hero-spec">
-            <span class="hero-spec-label">PROCESSO</span>
-            <span class="hero-spec-value">INJEÇÃO / 001</span>
+      <!-- DATA PANEL -->
+      <aside class="data-panel reveal reveal-delay-2">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>LINHA DE INJEÇÃO</span>
           </div>
-          <div class="hero-spec">
-            <span class="hero-spec-label">TOLERÂNCIA</span>
-            <span class="hero-spec-value">±0.05mm</span>
-          </div>
-          <div class="hero-spec">
-            <span class="hero-spec-label">CICLOS</span>
-            <span class="hero-spec-value">60 / MIN</span>
-          </div>
-          <div class="hero-spec">
-            <span class="hero-spec-label">LOCAL</span>
-            <span class="hero-spec-value">ITUPEVA / SP</span>
+          <div class="panel-live">
+            <span class="panel-live-dot"></span>
+            <span>LIVE</span>
           </div>
         </div>
 
-        <div class="hero-scroll">
-          <div class="scroll-line"></div>
-          <span>SCROLL</span>
+        <div class="panel-section">
+          <div class="panel-section-label">Controle de Qualidade — 24h</div>
+          <div class="chart-container">
+            <svg class="chart-svg" viewBox="0 0 400 140" preserveAspectRatio="none">
+              <!-- Grid lines -->
+              <line x1="0" y1="35" x2="400" y2="35" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+              <line x1="0" y1="70" x2="400" y2="70" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+              <line x1="0" y1="105" x2="400" y2="105" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+
+              <!-- Area fill -->
+              <path d="M 0,100 L 30,85 L 60,90 L 90,70 L 120,75 L 150,55 L 180,60 L 210,45 L 240,50 L 270,35 L 300,40 L 330,25 L 360,30 L 400,20 L 400,140 L 0,140 Z"
+                    fill="url(#areaGradient)" opacity="0.3"/>
+
+              <!-- Line -->
+              <path d="M 0,100 L 30,85 L 60,90 L 90,70 L 120,75 L 150,55 L 180,60 L 210,45 L 240,50 L 270,35 L 300,40 L 330,25 L 360,30 L 400,20"
+                    fill="none"
+                    stroke="#2a7a68"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"/>
+
+              <!-- Data points -->
+              <circle cx="150" cy="55" r="3" fill="#2a7a68"/>
+              <circle cx="270" cy="35" r="3" fill="#2a7a68"/>
+              <circle cx="400" cy="20" r="3" fill="#2a7a68" stroke="#141414" stroke-width="2"/>
+
+              <defs>
+                <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2a7a68" stop-opacity="0.4"/>
+                  <stop offset="100%" stop-color="#2a7a68" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
         </div>
-      </div>
+
+        <div class="panel-section">
+          <div class="panel-section-label">Produção por Turno</div>
+          <div class="bar-chart">
+            <div class="bar" style="height: 60%;"></div>
+            <div class="bar" style="height: 75%;"></div>
+            <div class="bar" style="height: 85%;"></div>
+            <div class="bar" style="height: 70%;"></div>
+            <div class="bar" style="height: 90%;"></div>
+            <div class="bar" style="height: 95%;"></div>
+            <div class="bar" style="height: 88%;"></div>
+            <div class="bar" style="height: 92%;"></div>
+          </div>
+          <div class="bar-labels">
+            <span>SEG</span>
+            <span>TER</span>
+            <span>QUA</span>
+            <span>QUI</span>
+            <span>SEX</span>
+            <span>SÁB</span>
+            <span>DOM</span>
+            <span>HOJE</span>
+          </div>
+        </div>
+
+        <div class="panel-metric">
+          <div class="metric-info">
+            <span class="metric-label">Conformidade</span>
+            <div class="metric-value">
+              99.8<span class="unit">%</span>
+            </div>
+          </div>
+          <div class="metric-trend">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 7L5 3L9 7" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span>+0.3%</span>
+          </div>
+        </div>
+      </aside>
     </div>
-
-    <!-- HUD PANEL -->
-    <aside class="hud-panel reveal">
-      <div class="hud-header">
-        <span class="hud-title">Setores Atendidos</span>
-        <span class="hud-id">IDX / 04</span>
-      </div>
-
-      <div class="hud-section">
-        <div class="hud-section-title">Primary Sectors</div>
-        <div class="hud-row">
-          <div style="display: flex; align-items: center;">
-            <div class="hud-row-indicator"></div>
-            <span class="hud-row-code">00</span>
-          </div>
-          <span class="hud-row-value">Automotivo</span>
-        </div>
-        <div class="hud-row">
-          <div style="display: flex; align-items: center;">
-            <div class="hud-row-indicator"></div>
-            <span class="hud-row-code">01</span>
-          </div>
-          <span class="hud-row-value">Linha Branca</span>
-        </div>
-        <div class="hud-row">
-          <div style="display: flex; align-items: center;">
-            <div class="hud-row-indicator"></div>
-            <span class="hud-row-code">02</span>
-          </div>
-          <span class="hud-row-value">Eletroeletrônico</span>
-        </div>
-        <div class="hud-row">
-          <div style="display: flex; align-items: center;">
-            <div class="hud-row-indicator"></div>
-            <span class="hud-row-code">03</span>
-          </div>
-          <span class="hud-row-value">Construção Civil</span>
-        </div>
-      </div>
-
-      <div class="hud-section">
-        <div class="hud-section-title">Operational Data</div>
-        <div class="hud-metric">
-          <span class="hud-metric-label">Precisão dimensional</span>
-          <span class="hud-metric-value">±0.05<span class="unit">mm</span></span>
-        </div>
-        <div class="hud-metric">
-          <span class="hud-metric-label">Capacidade / ciclo</span>
-          <span class="hud-metric-value">25—2200<span class="unit">t</span></span>
-        </div>
-        <div class="hud-metric">
-          <span class="hud-metric-label">Certificação</span>
-          <span class="hud-metric-value">IATF<span class="unit">16949</span></span>
-        </div>
-      </div>
-
-      <div class="hud-footer">
-        <span class="hud-footer-text">STATUS</span>
-        <span class="hud-live">
-          <span class="status-dot"></span>
-          LIVE
-        </span>
-      </div>
-    </aside>
   </div>
 </section>
 
 <!-- SERVICES -->
 <section id="services">
   <div class="container">
-    <div class="section-header reveal">
+    <div class="section-header">
       <div>
-        <div class="section-index">
-          <span class="section-index-num">§ 01</span>
-          <div class="section-index-line"></div>
-          <span class="label">CAPABILITIES</span>
+        <div class="section-label reveal">
+          <span class="label-mark"></span>
+          <span class="label">CAPACIDADES</span>
         </div>
-        <h2 class="section-title">
-          Quatro processos.<br>
-          <span class="accent">Uma operação.</span>
+        <h2 class="section-title reveal reveal-delay-1">
+          Quatro processos,<br>
+          uma <span class="italic">operação</span> integrada.
         </h2>
       </div>
-      <div class="section-meta">
-        Integração vertical do desenvolvimento ao acabamento — controle total de qualidade em cada etapa.
-      </div>
+      <p class="section-description reveal reveal-delay-2">
+        Do desenvolvimento do molde ao acabamento final — controle total em cada etapa do processo produtivo.
+      </p>
     </div>
 
-    <div class="services-grid reveal-stagger">
-      <!-- MODULE 00 -->
-      <div class="service-module">
+    <div class="services-grid">
+      <!-- 01 INJEÇÃO -->
+      <div class="service-card reveal">
         <div class="service-top">
-          <div class="service-num">
-            <span class="service-num-dot"></span>
-            <span>MÓDULO 00</span>
-          </div>
-          <div class="service-status">
-            <span class="service-status-dot"></span>
-            <span>ATIVO</span>
+          <span class="service-number">01 / INJEÇÃO</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor">
+              <rect x="8" y="8" width="32" height="32" rx="2"/>
+              <circle cx="24" cy="24" r="6"/>
+              <path d="M24 8v6M24 34v6M8 24h6M34 24h6"/>
+            </svg>
           </div>
         </div>
         <div class="service-middle">
@@ -1663,30 +1625,31 @@
           <div class="service-specs">
             <div class="service-spec">
               <span class="service-spec-label">Pressão</span>
-              <span class="service-spec-value">2200t</span>
+              <span class="service-spec-value">até 2200t</span>
             </div>
             <div class="service-spec">
               <span class="service-spec-label">Material</span>
-              <span class="service-spec-value">TP / ENG</span>
+              <span class="service-spec-value">TP / Engenharia</span>
             </div>
           </div>
           <div class="service-arrow">
-            <span>VER</span>
+            <span>Ver mais</span>
             <span>→</span>
           </div>
         </div>
       </div>
 
-      <!-- MODULE 01 -->
-      <div class="service-module">
+      <!-- 02 MONTAGEM -->
+      <div class="service-card reveal reveal-delay-1">
         <div class="service-top">
-          <div class="service-num">
-            <span class="service-num-dot"></span>
-            <span>MÓDULO 01</span>
-          </div>
-          <div class="service-status">
-            <span class="service-status-dot"></span>
-            <span>ATIVO</span>
+          <span class="service-number">02 / MONTAGEM</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor">
+              <circle cx="16" cy="16" r="6"/>
+              <circle cx="32" cy="16" r="6"/>
+              <circle cx="24" cy="32" r="6"/>
+              <path d="M20 20l4 8M28 20l-4 8"/>
+            </svg>
           </div>
         </div>
         <div class="service-middle">
@@ -1705,22 +1668,23 @@
             </div>
           </div>
           <div class="service-arrow">
-            <span>VER</span>
+            <span>Ver mais</span>
             <span>→</span>
           </div>
         </div>
       </div>
 
-      <!-- MODULE 02 -->
-      <div class="service-module">
+      <!-- 03 ACABAMENTO -->
+      <div class="service-card reveal">
         <div class="service-top">
-          <div class="service-num">
-            <span class="service-num-dot"></span>
-            <span>MÓDULO 02</span>
-          </div>
-          <div class="service-status">
-            <span class="service-status-dot"></span>
-            <span>ATIVO</span>
+          <span class="service-number">03 / ACABAMENTO</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor">
+              <path d="M8 32l8-8 8 8 8-8 8 8"/>
+              <path d="M8 40l8-8 8 8 8-8 8 8"/>
+              <path d="M24 8v16"/>
+              <circle cx="24" cy="8" r="3"/>
+            </svg>
           </div>
         </div>
         <div class="service-middle">
@@ -1735,26 +1699,26 @@
             </div>
             <div class="service-spec">
               <span class="service-spec-label">Tratamento</span>
-              <span class="service-spec-value">Surface</span>
+              <span class="service-spec-value">Superficial</span>
             </div>
           </div>
           <div class="service-arrow">
-            <span>VER</span>
+            <span>Ver mais</span>
             <span>→</span>
           </div>
         </div>
       </div>
 
-      <!-- MODULE 03 -->
-      <div class="service-module">
+      <!-- 03 MOLDES -->
+      <div class="service-card reveal reveal-delay-1">
         <div class="service-top">
-          <div class="service-num">
-            <span class="service-num-dot"></span>
-            <span>MÓDULO 03</span>
-          </div>
-          <div class="service-status">
-            <span class="service-status-dot"></span>
-            <span>ATIVO</span>
+          <span class="service-number">04 / MOLDES</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor">
+              <rect x="10" y="10" width="28" height="28" rx="1"/>
+              <rect x="16" y="16" width="16" height="16" rx="1"/>
+              <path d="M10 10l6 6M38 10l-6 6M10 38l6-6M38 38l-6-6"/>
+            </svg>
           </div>
         </div>
         <div class="service-middle">
@@ -1773,7 +1737,7 @@
             </div>
           </div>
           <div class="service-arrow">
-            <span>VER</span>
+            <span>Ver mais</span>
             <span>→</span>
           </div>
         </div>
@@ -1782,80 +1746,63 @@
   </div>
 </section>
 
-<!-- LAB / TECHNOLOGY -->
-<section id="lab">
+<!-- LAB / SECTORS -->
+<section id="lab" class="lab-section">
   <div class="container">
-    <div class="section-header reveal">
+    <div class="section-header">
       <div>
-        <div class="section-index">
-          <span class="section-index-num">§ 02</span>
-          <div class="section-index-line"></div>
-          <span class="label">TECHNOLOGY</span>
+        <div class="section-label reveal">
+          <span class="label-mark"></span>
+          <span class="label">TECNOLOGIA & SETORES</span>
         </div>
-        <h2 class="section-title">
-          Laboratórios equipados<br>
-          com tecnologia de<br>
-          <span class="accent">última geração.</span>
+        <h2 class="section-title reveal reveal-delay-1">
+          Laboratórios com<br>
+          tecnologia de <span class="italic">última geração.</span>
         </h2>
       </div>
-      <div class="section-meta">
+      <p class="section-description reveal reveal-delay-2">
         Infraestrutura de engenharia e controle metrológico para garantir precisão em cada componente produzido.
-      </div>
+      </p>
     </div>
 
     <div class="lab-grid">
-      <div class="lab-visual reveal">
-        <div class="lab-visual-inner"></div>
-        <div class="lab-visual-grid"></div>
-        <div class="lab-visual-corners">
-          <div class="lab-corner tl"></div>
-          <div class="lab-corner tr"></div>
-          <div class="lab-corner bl"></div>
-          <div class="lab-corner br"></div>
-        </div>
-        <div class="lab-center-element"></div>
-        <div class="lab-visual-label">
-          LAB / 001<br>
-          METROLOGIA
-        </div>
-        <div class="lab-visual-data">
-          CALIBRATED<br>
-          ISO 17025<br>
-          20°C / 50% RH
+      <div class="lab-content reveal">
+        <p class="lab-intro">
+          Nossos laboratórios combinam <strong>equipamentos de medição tridimensional</strong>, análise reológica e testes mecânicos para validar cada lote antes da expedição. Uma operação pensada para atender os setores mais exigentes da indústria.
+        </p>
+
+        <div>
+          <div class="sectors-label">Setores Atendidos</div>
+          <div class="sectors-list">
+            <div class="sector-pill">Automotivo</div>
+            <div class="sector-pill">Linha Branca</div>
+            <div class="sector-pill">Eletroeletrônico</div>
+            <div class="sector-pill">Construção Civil</div>
+            <div class="sector-pill">Comunicação</div>
+            <div class="sector-pill">Automação</div>
+            <div class="sector-pill">Ferramentas</div>
+          </div>
         </div>
       </div>
 
-      <div class="lab-content reveal">
-        <p class="lab-intro">
-          Nossos laboratórios combinam equipamentos de medição tridimensional, análise reológica e testes mecânicos para validar cada lote antes da expedição.
-        </p>
+      <div class="lab-visual reveal reveal-delay-2">
+        <div class="lab-visual-inner">
+          <div class="lab-crosshair lab-crosshair-h"></div>
+          <div class="lab-crosshair lab-crosshair-v"></div>
+          <div class="lab-circle lab-circle-1"></div>
+          <div class="lab-circle lab-circle-2"></div>
+          <div class="lab-circle lab-circle-3"></div>
+          <div class="lab-center"></div>
 
-        <div class="lab-specs">
-          <div class="lab-spec-row">
-            <span class="lab-spec-key">01 / CMM</span>
-            <span class="lab-spec-value">Medição tridimensional de alta precisão</span>
-            <span class="lab-spec-indicator">±0.002mm</span>
+          <div class="lab-data-points">
+            <div class="lab-data-point" style="top: 25%; left: 30%;"></div>
+            <div class="lab-data-point" style="top: 40%; left: 70%;"></div>
+            <div class="lab-data-point" style="top: 65%; left: 25%;"></div>
+            <div class="lab-data-point" style="top: 75%; left: 65%;"></div>
           </div>
-          <div class="lab-spec-row">
-            <span class="lab-spec-key">02 / REOL.</span>
-            <span class="lab-spec-value">Análise reológica de materiais termoplásticos</span>
-            <span class="lab-spec-indicator">ONLINE</span>
-          </div>
-          <div class="lab-spec-row">
-            <span class="lab-spec-key">03 / MECÂN.</span>
-            <span class="lab-spec-value">Testes de tração, impacto e fadiga</span>
-            <span class="lab-spec-indicator">ISO 527</span>
-          </div>
-          <div class="lab-spec-row">
-            <span class="lab-spec-key">04 / TÉRM.</span>
-            <span class="lab-spec-value">Análise térmica e dimensional</span>
-            <span class="lab-spec-indicator">DSC / TGA</span>
-          </div>
-          <div class="lab-spec-row">
-            <span class="lab-spec-key">05 / VISUAL</span>
-            <span class="lab-spec-value">Inspeção óptica e controle de superfície</span>
-            <span class="lab-spec-indicator">CLASS A</span>
-          </div>
+
+          <div class="lab-label tl">LAB / 001<br>METROLOGIA</div>
+          <div class="lab-label br">CALIBRATED<br>ISO 17025</div>
         </div>
       </div>
     </div>
@@ -1863,38 +1810,36 @@
 </section>
 
 <!-- PARTNERS -->
-<section id="partners">
+<section class="partners-section">
   <div class="container">
-    <div class="section-header reveal">
+    <div class="section-header">
       <div>
-        <div class="section-index">
-          <span class="section-index-num">§ 03</span>
-          <div class="section-index-line"></div>
-          <span class="label">SUPPLY CHAIN</span>
+        <div class="section-label reveal">
+          <span class="label-mark"></span>
+          <span class="label">FORNECEDORES</span>
         </div>
-        <h2 class="section-title">
-          Fornecedores<br>
-          <span class="accent">estratégicos.</span>
+        <h2 class="section-title reveal reveal-delay-1">
+          Nossos <span class="italic">parceiros.</span>
         </h2>
       </div>
-      <div class="section-meta">
-        Parcerias com os principais fabricantes globais de resinas termoplásticas e aditivos técnicos.
-      </div>
+      <p class="section-description reveal reveal-delay-2">
+        Parcerias estratégicas com os principais fabricantes globais de resinas termoplásticas e aditivos técnicos.
+      </p>
     </div>
 
-    <div class="partners-grid reveal-stagger">
-      <div class="partner-cell"><span class="partner-name">Partner 01</span></div>
-      <div class="partner-cell"><span class="partner-name">Partner 02</span></div>
-      <div class="partner-cell"><span class="partner-name">Partner 03</span></div>
-      <div class="partner-cell"><span class="partner-name">Partner 04</span></div>
-      <div class="partner-cell"><span class="partner-name">Partner 05</span></div>
-      <div class="partner-cell"><span class="partner-name">Partner 06</span></div>
-      <div class="partner-cell"><span class="partner-name">Partner 07</span></div>
-      <div class="partner-cell"><span class="partner-name">Partner 08</span></div>
-      <div class="partner-cell"><span class="partner-name">Partner 09</span></div>
-      <div class="partner-cell"><span class="partner-name">Partner 10</span></div>
-      <div class="partner-cell"><span class="partner-name">Partner 11</span></div>
-      <div class="partner-cell"><span class="partner-name">Partner 12</span></div>
+    <div class="partners-grid">
+      <div class="partner-cell reveal"><span class="partner-name">Partner 01</span></div>
+      <div class="partner-cell reveal reveal-delay-1"><span class="partner-name">Partner 02</span></div>
+      <div class="partner-cell reveal reveal-delay-2"><span class="partner-name">Partner 03</span></div>
+      <div class="partner-cell reveal reveal-delay-3"><span class="partner-name">Partner 04</span></div>
+      <div class="partner-cell reveal reveal-delay-4"><span class="partner-name">Partner 05</span></div>
+      <div class="partner-cell reveal"><span class="partner-name">Partner 06</span></div>
+      <div class="partner-cell reveal reveal-delay-1"><span class="partner-name">Partner 07</span></div>
+      <div class="partner-cell reveal reveal-delay-2"><span class="partner-name">Partner 08</span></div>
+      <div class="partner-cell reveal reveal-delay-3"><span class="partner-name">Partner 09</span></div>
+      <div class="partner-cell reveal reveal-delay-4"><span class="partner-name">Partner 10</span></div>
+      <div class="partner-cell reveal"><span class="partner-name">Partner 11</span></div>
+      <div class="partner-cell reveal reveal-delay-1"><span class="partner-name">Partner 12</span></div>
     </div>
   </div>
 </section>
@@ -1902,24 +1847,23 @@
 <!-- QUALITY -->
 <section id="quality">
   <div class="container">
-    <div class="section-header reveal">
+    <div class="section-header">
       <div>
-        <div class="section-index">
-          <span class="section-index-num">§ 04</span>
-          <div class="section-index-line"></div>
-          <span class="label">QUALITY SYSTEM</span>
+        <div class="section-label reveal">
+          <span class="label-mark"></span>
+          <span class="label">SISTEMA DE QUALIDADE</span>
         </div>
-        <h2 class="section-title">
+        <h2 class="section-title reveal reveal-delay-1">
           Certificações<br>
-          <span class="accent">internacionais.</span>
+          <span class="italic">internacionais.</span>
         </h2>
       </div>
-      <div class="section-meta">
-        Sistemas de gestão da qualidade reconhecidos globalmente, assegurando consistência e rastreabilidade.
-      </div>
+      <p class="section-description reveal reveal-delay-2">
+        Sistemas de gestão da qualidade reconhecidos globalmente, assegurando consistência e rastreabilidade em cada lote.
+      </p>
     </div>
 
-    <div class="quality-block reveal">
+    <div class="quality-panel reveal">
       <div class="quality-grid">
         <div class="quality-certs">
           <div class="cert-item">
@@ -1940,7 +1884,7 @@
 
         <div class="quality-content">
           <p class="quality-text">
-            Produtos fabricados de acordo com sistemas de gestão da qualidade, assegurando consistência dos processos e satisfação dos clientes em cada lote produzido.
+            Produtos fabricados de acordo com sistemas de gestão da qualidade, assegurando consistência dos processos e satisfação dos clientes em cada componente produzido.
           </p>
           <div class="quality-features">
             <div class="quality-feature">
@@ -1960,9 +1904,9 @@
               <span>Auditorias internas e de fornecedor</span>
             </div>
           </div>
-          <a href="#" class="btn-cta" style="align-self: flex-start;">
+          <a href="#" class="quality-cta">
             <span>Saiba mais</span>
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5h8M6 2l3 3-3 3" stroke="currentColor" stroke-width="1"/></svg>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
           </a>
         </div>
       </div>
@@ -1977,14 +1921,31 @@
       <div class="footer-brand">
         <a href="#" class="logo">
           <div class="logo-mark"></div>
-          <span>BARDELLA</span>
+          <span class="logo-text">Bardella</span>
         </a>
         <p class="footer-tagline">
-          Engenharia de precisão em <span class="accent">termoplásticos injetados.</span>
+          Engenharia de precisão em <span class="italic">termoplásticos injetados.</span>
         </p>
-        <div class="footer-bottom-status" style="margin-top: 16px;">
-          <span class="status-dot"></span>
-          <span>ITUPEVA / SP / BRASIL</span>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
         </div>
       </div>
 
@@ -1993,14 +1954,13 @@
         <a href="#services" class="footer-link">Serviços</a>
         <a href="#lab" class="footer-link">Tecnologia</a>
         <a href="#quality" class="footer-link">Qualidade</a>
-        <a href="#partners" class="footer-link">Fornecedores</a>
+        <a href="#about" class="footer-link">Quem Somos</a>
       </div>
 
       <div class="footer-col">
-        <div class="footer-col-title">Contato</div>
+        <div class="footer-col-title">Contato Comercial</div>
         <div class="footer-contact-item">
-          <strong>Comercial</strong>
-          Roberto<br>
+          <strong>Roberto</strong>
           roberto@bardella.ind.br
         </div>
         <div class="footer-contact-item" style="margin-top: 12px;">
@@ -2009,7 +1969,7 @@
         </div>
       </div>
 
-      <div class="footer-col">
+      <div class="footer-col" id="careers">
         <div class="footer-col-title">Endereço</div>
         <div class="footer-contact-item">
           Av. Vice Prefeito<br>
@@ -2024,11 +1984,8 @@
 
     <div class="footer-bottom">
       <span class="footer-bottom-text">© 2026 BARDELLA — TODOS OS DIREITOS RESERVADOS</span>
-      <span class="footer-bottom-text">facebook.com/bardella</span>
-      <div class="footer-bottom-status">
-        <span class="status-dot"></span>
-        <span>SYSTEM ONLINE</span>
-      </div>
+      <span class="footer-bottom-text">ITUPEVA / SP / BRASIL</span>
+      <span class="footer-bottom-text">PRECISÃO INDUSTRIAL DESDE 1962</span>
     </div>
   </div>
 </footer>
@@ -2061,224 +2018,7 @@
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
 
-  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => revealObserver.observe(el));
-
-  // ============ CROSSHAIR ============
-  const crosshair = document.getElementById('crosshair');
-  let mouseX = 0, mouseY = 0, crossX = 0, crossY = 0;
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
-
-  function animateCrosshair() {
-    crossX += (mouseX - crossX) * 0.15;
-    crossY += (mouseY - crossY) * 0.15;
-    crosshair.style.transform = `translate(${crossX}px, ${crossY}px) translate(-50%, -50%)`;
-    requestAnimationFrame(animateCrosshair);
-  }
-  animateCrosshair();
-
-  // ============ THREE.JS — GRANULE FLOW ============
-  (function initHero() {
-    const container = document.getElementById('heroCanvas');
-    if (!container) return;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 100);
-    camera.position.set(0, 0, 8);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setClearColor(0x000000, 0);
-    container.appendChild(renderer.domElement);
-
-    // Particle system — plastic granules flowing
-    const particleCount = window.innerWidth < 768 ? 1200 : 3500;
-    const positions = new Float32Array(particleCount * 3);
-    const velocities = new Float32Array(particleCount * 3);
-    const seeds = new Float32Array(particleCount);
-    const sizes = new Float32Array(particleCount);
-    const colors = new Float32Array(particleCount * 3);
-
-    const accentColor = new THREE.Color(0xe8823c);
-    const whiteColor = new THREE.Color(0xffffff);
-    const dimColor = new THREE.Color(0x444444);
-
-    for (let i = 0; i < particleCount; i++) {
-      // Distribute in a flowing stream shape
-      const t = Math.random();
-      const angle = t * Math.PI * 6 + Math.random() * 0.5;
-      const radius = 0.5 + Math.random() * 3.5;
-      const y = (Math.random() - 0.5) * 8;
-
-      positions[i * 3] = Math.cos(angle) * radius;
-      positions[i * 3 + 1] = y;
-      positions[i * 3 + 2] = Math.sin(angle) * radius + (Math.random() - 0.5) * 2;
-
-      velocities[i * 3] = (Math.random() - 0.5) * 0.01;
-      velocities[i * 3 + 1] = -0.005 - Math.random() * 0.015; // flow downward
-      velocities[i * 3 + 2] = (Math.random() - 0.5) * 0.01;
-
-      seeds[i] = Math.random() * Math.PI * 2;
-      sizes[i] = 0.02 + Math.random() * 0.06;
-
-      // Color distribution: mostly white/dim, some accent
-      const r = Math.random();
-      let color;
-      if (r < 0.08) color = accentColor;
-      else if (r < 0.4) color = whiteColor;
-      else color = dimColor;
-
-      colors[i * 3] = color.r;
-      colors[i * 3 + 1] = color.g;
-      colors[i * 3 + 2] = color.b;
-    }
-
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
-
-    // Custom shader material for granules
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        uTime: { value: 0 },
-        uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) }
-      },
-      vertexShader: `
-        attribute float size;
-        attribute vec3 color;
-        varying vec3 vColor;
-        varying float vAlpha;
-        uniform float uTime;
-        uniform float uPixelRatio;
-
-        void main() {
-          vColor = color;
-          vec3 pos = position;
-
-          // Flowing motion
-          float flow = sin(uTime * 0.3 + pos.y * 0.5) * 0.3;
-          pos.x += flow * 0.2;
-          pos.z += cos(uTime * 0.2 + pos.x * 0.3) * 0.2;
-
-          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-          gl_Position = projectionMatrix * mvPosition;
-
-          // Size attenuation
-          gl_PointSize = size * 200.0 * uPixelRatio / -mvPosition.z;
-
-          // Alpha based on depth
-          vAlpha = smoothstep(15.0, 2.0, -mvPosition.z) * 0.85;
-        }
-      `,
-      fragmentShader: `
-        varying vec3 vColor;
-        varying float vAlpha;
-
-        void main() {
-          vec2 center = gl_PointCoord - vec2(0.5);
-          float dist = length(center);
-          if (dist > 0.5) discard;
-
-          float alpha = smoothstep(0.5, 0.1, dist) * vAlpha;
-          gl_FragColor = vec4(vColor, alpha);
-        }
-      `,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending
-    });
-
-    const particles = new THREE.Points(geometry, material);
-    scene.add(particles);
-
-    // Wireframe structure — industrial frame
-    const frameGeo = new THREE.IcosahedronGeometry(3.5, 1);
-    const frameMat = new THREE.MeshBasicMaterial({
-      color: 0xe8823c,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.06
-    });
-    const frame = new THREE.Mesh(frameGeo, frameMat);
-    scene.add(frame);
-
-    // Inner core
-    const coreGeo = new THREE.OctahedronGeometry(1.2, 0);
-    const coreMat = new THREE.MeshBasicMaterial({
-      color: 0xe8823c,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.15
-    });
-    const core = new THREE.Mesh(coreGeo, coreMat);
-    scene.add(core);
-
-    // Mouse interaction
-    let targetX = 0, targetY = 0;
-    let currentX = 0, currentY = 0;
-
-    window.addEventListener('mousemove', (e) => {
-      targetX = (e.clientX / window.innerWidth - 0.5) * 0.5;
-      targetY = (e.clientY / window.innerHeight - 0.5) * 0.5;
-    });
-
-    // Scroll parallax
-    let scrollY = 0;
-    window.addEventListener('scroll', () => { scrollY = window.scrollY; });
-
-    function animate() {
-      requestAnimationFrame(animate);
-
-      const time = performance.now() * 0.001;
-      material.uniforms.uTime.value = time;
-
-      // Update particle positions — flow downward and recycle
-      const pos = geometry.attributes.position.array;
-      for (let i = 0; i < particleCount; i++) {
-        pos[i * 3 + 1] += velocities[i * 3 + 1];
-
-        // Add subtle oscillation
-        pos[i * 3] += Math.sin(time * 0.5 + seeds[i]) * 0.002;
-        pos[i * 3 + 2] += Math.cos(time * 0.4 + seeds[i]) * 0.002;
-
-        // Recycle when out of bounds
-        if (pos[i * 3 + 1] < -4) {
-          pos[i * 3 + 1] = 4;
-          pos[i * 3] = (Math.random() - 0.5) * 6;
-          pos[i * 3 + 2] = (Math.random() - 0.5) * 4;
-        }
-      }
-      geometry.attributes.position.needsUpdate = true;
-
-      // Smooth mouse follow
-      currentX += (targetX - currentX) * 0.04;
-      currentY += (targetY - currentY) * 0.04;
-
-      particles.rotation.y += 0.0008;
-      particles.rotation.x = currentY * 0.3 + scrollY * 0.0003;
-      particles.position.x = currentX * 0.5;
-
-      frame.rotation.y -= 0.0005;
-      frame.rotation.x = currentY * 0.2;
-
-      core.rotation.y += 0.003;
-      core.rotation.x += 0.002;
-
-      renderer.render(scene, camera);
-    }
-    animate();
-
-    window.addEventListener('resize', () => {
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
-    });
-  })();
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
   // ============ SMOOTH SCROLL ============
   document.querySelectorAll('a[href^="#"]').forEach(a => {
@@ -2290,6 +2030,19 @@
         e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+    });
+  });
+
+  // ============ ANIMATE BARS ON LOAD ============
+  window.addEventListener('load', () => {
+    const bars = document.querySelectorAll('.bar');
+    bars.forEach((bar, i) => {
+      const height = bar.style.height;
+      bar.style.height = '0%';
+      setTimeout(() => {
+        bar.style.transition = 'height 1.2s cubic-bezier(0.4, 0, 0.2, 1)';
+        bar.style.height = height;
+      }, 200 + i * 80);
     });
   });
 </script>
