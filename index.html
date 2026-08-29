@@ -3,36 +3,25 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Bardella — Solução sob medida em termoplásticos injetados</title>
+<title>Bardella — Estúdio de Precisão Industrial</title>
 <meta name="description" content="Desenvolvimento e fabricação de produtos em termoplásticos injetados. ISO 9001:2015 / IATF 16949. Itupeva — SP." />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
   :root {
-    --paper: #f1ebe0;
-    --paper-2: #ebe4d5;
-    --paper-3: #e4dcc9;
-    --ink: #1a1a1a;
-    --ink-2: #2a2a2a;
-    --ink-3: #3a3a3a;
-    --ink-deep: #0f0f0f;
-    --panel: #141414;
-    --panel-2: #1c1c1c;
-    --panel-3: #242424;
-    --text: #1a1a1a;
-    --text-2: #5a564d;
-    --text-3: #8a8478;
-    --text-4: #b0a898;
-    --line: rgba(26, 26, 26, 0.12);
-    --line-2: rgba(26, 26, 26, 0.06);
-    --line-panel: rgba(255, 255, 255, 0.08);
-    --accent: #1f5c4f;
-    --accent-2: #2a7a68;
-    --accent-soft: rgba(31, 92, 79, 0.08);
-    --accent-glow: rgba(31, 92, 79, 0.4);
+    --bg-dark: #0a0f0d;
+    --bg-gradient-start: #1a2e28;
+    --bg-gradient-mid: #2a3f3a;
+    --bg-gradient-end: #3a4a52;
+    --text-dark: #0a0f0d;
+    --text-light: #f5f5f0;
+    --text-muted: #8a9a95;
+    --accent: #4a6b60;
+    --line: rgba(245, 245, 240, 0.1);
+    --line-dark: rgba(10, 15, 13, 0.2);
   }
 
   * {
@@ -46,83 +35,58 @@
   html { scroll-behavior: smooth; }
 
   body {
-    background: var(--paper);
-    color: var(--text);
+    background: var(--bg-dark);
+    color: var(--text-light);
     font-family: 'Inter', sans-serif;
     font-weight: 400;
     overflow-x: hidden;
     position: relative;
   }
 
-  /* ============ GRAIN TEXTURE ============ */
+  /* ============ ATMOSPHERIC GRADIENT + GRAIN ============ */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
+    background: linear-gradient(180deg, 
+      var(--bg-gradient-start) 0%, 
+      var(--bg-gradient-mid) 40%, 
+      var(--bg-gradient-end) 100%);
+    z-index: 0;
     pointer-events: none;
-    z-index: 1;
-    opacity: 0.5;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.15 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
 
-  /* Vignette for paper depth */
   body::after {
     content: '';
     position: fixed;
     inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.4;
+    mix-blend-mode: overlay;
     pointer-events: none;
     z-index: 1;
-    background: radial-gradient(ellipse at center, transparent 40%, rgba(26, 26, 26, 0.08) 100%);
   }
 
-  ::selection { background: var(--accent); color: var(--paper); }
+  ::selection { background: var(--accent); color: var(--text-light); }
 
   /* ============ TYPOGRAPHY ============ */
-  .font-serif {
-    font-family: 'Fraunces', Georgia, serif;
+  .font-display {
+    font-family: 'Archivo Black', sans-serif;
     font-weight: 400;
     letter-spacing: -0.02em;
-    font-variation-settings: "opsz" 144, "SOFT" 50;
+    line-height: 0.85;
+    text-transform: uppercase;
   }
 
   .font-mono {
     font-family: 'JetBrains Mono', monospace;
     font-weight: 400;
-  }
-
-  .label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-2);
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .label-mark {
-    width: 8px;
-    height: 8px;
-    background: var(--accent);
-    display: inline-block;
-    flex-shrink: 0;
-  }
-
-  .label-panel {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.5);
-    font-weight: 500;
+    letter-spacing: 0.02em;
   }
 
   /* ============ LAYOUT ============ */
   .container {
-    max-width: 1400px;
+    max-width: 1600px;
     margin: 0 auto;
     padding: 0 40px;
     position: relative;
@@ -133,487 +97,250 @@
     .container { padding: 0 24px; }
   }
 
-  /* ============ NAVBAR ============ */
-  .navbar {
+  /* ============ TECHNICAL RULER (RIGHT SIDE) ============ */
+  .technical-ruler {
     position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 20px 40px;
+    right: 40px;
+    top: 0;
+    bottom: 0;
+    width: 60px;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    transition: all 0.4s ease;
-    border-bottom: 1px solid transparent;
-  }
-
-  .navbar.scrolled {
-    padding: 14px 40px;
-    background: rgba(241, 235, 224, 0.85);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom-color: var(--line);
-  }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    color: var(--text);
-  }
-
-  .logo-mark {
-    width: 32px;
-    height: 32px;
-    border: 1.5px solid var(--ink);
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.4s ease;
-  }
-
-  .logo-mark::before {
-    content: '';
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    background: var(--accent);
-    transition: transform 0.4s ease;
-  }
-
-  .logo:hover .logo-mark::before {
-    transform: rotate(45deg);
-  }
-
-  .logo-text {
-    font-family: 'Fraunces', serif;
-    font-weight: 500;
-    font-size: 20px;
-    letter-spacing: -0.01em;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 40px;
-    align-items: center;
-  }
-
-  .nav-link {
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    font-weight: 400;
-    color: var(--text-2);
-    text-decoration: none;
-    transition: color 0.3s ease;
-    position: relative;
-  }
-
-  .nav-link:hover { color: var(--text); }
-
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    left: 0; bottom: -4px;
-    width: 0; height: 1px;
-    background: var(--accent);
-    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .nav-link:hover::after { width: 100%; }
-
-  .nav-actions {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-  }
-
-  .btn-outline {
-    padding: 10px 20px;
-    background: transparent;
-    border: 1px solid var(--line);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .btn-outline:hover {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .btn-primary {
-    padding: 10px 22px;
-    background: var(--accent);
-    border: 1px solid var(--accent);
-    color: var(--paper);
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .btn-primary:hover {
-    background: var(--ink);
-    border-color: var(--ink);
-  }
-
-  .btn-primary svg, .btn-outline svg {
-    transition: transform 0.3s ease;
-  }
-
-  .btn-primary:hover svg, .btn-outline:hover svg {
-    transform: translateX(3px);
-  }
-
-  .mobile-menu-btn {
-    display: none;
-    width: 40px;
-    height: 40px;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    gap: 5px;
-    background: none;
-    border: 1px solid var(--line);
-    cursor: pointer;
+    padding: 80px 0;
+    z-index: 50;
+    pointer-events: none;
   }
 
-  .mobile-menu-btn span {
-    width: 16px;
+  .ruler-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+  }
+
+  .ruler-marks {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    gap: 40px;
+  }
+
+  .ruler-mark {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    position: relative;
+  }
+
+  .ruler-mark::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    width: 12px;
     height: 1px;
-    background: var(--ink);
-    transition: all 0.3s ease;
+    background: var(--text-muted);
+    opacity: 0.3;
   }
 
   @media (max-width: 1024px) {
-    .nav-links { display: none; }
-    .mobile-menu-btn { display: flex; }
-    .btn-outline { display: none; }
+    .technical-ruler { display: none; }
   }
 
-  /* ============ MOBILE MENU ============ */
-  .mobile-menu {
+  /* ============ PARTICLE PATTERN (TOP RIGHT) ============ */
+  .particle-pattern {
     position: fixed;
-    inset: 0;
-    background: var(--paper);
-    z-index: 99;
-    padding: 100px 40px 40px;
-    display: none;
-    flex-direction: column;
-    gap: 24px;
+    top: 80px;
+    right: 120px;
+    width: 200px;
+    height: 200px;
+    z-index: 3;
+    opacity: 0.6;
+    pointer-events: none;
   }
 
-  .mobile-menu.active { display: flex; }
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
 
-  .mobile-menu a {
-    font-family: 'Fraunces', serif;
-    font-size: 36px;
-    font-weight: 400;
-    color: var(--text);
-    text-decoration: none;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
+  @media (max-width: 1024px) {
+    .particle-pattern { display: none; }
   }
 
   /* ============ HERO ============ */
   .hero {
-    padding: 140px 0 80px;
     position: relative;
     min-height: 100vh;
-    display: flex;
-    align-items: center;
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 60px;
-    align-items: center;
+    padding: 120px 0 80px;
+    overflow: hidden;
   }
 
   .hero-content {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
+    position: relative;
+    z-index: 10;
   }
 
-  .hero-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+  .hero-intro {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    max-width: 400px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .hero-title-wrapper {
+    position: relative;
+    margin-bottom: 80px;
   }
 
   .hero-title {
-    font-family: 'Fraunces', serif;
-    font-weight: 300;
-    font-size: clamp(48px, 6.5vw, 96px);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--text);
-    font-variation-settings: "opsz" 144;
-  }
-
-  .hero-title .italic {
-    font-style: italic;
-    color: var(--accent);
-    font-weight: 400;
-  }
-
-  .hero-description {
-    font-family: 'Fraunces', serif;
-    font-size: 18px;
-    line-height: 1.6;
-    color: var(--text-2);
-    max-width: 520px;
-    font-weight: 300;
-    font-variation-settings: "opsz" 144;
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding-top: 16px;
-  }
-
-  .hero-meta {
-    display: flex;
-    gap: 40px;
-    padding-top: 32px;
-    border-top: 1px solid var(--line);
-    flex-wrap: wrap;
-  }
-
-  .hero-meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .hero-meta-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.18em;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(120px, 20vw, 320px);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--text-dark);
     text-transform: uppercase;
-    color: var(--text-3);
-    font-weight: 500;
-  }
-
-  .hero-meta-value {
-    font-family: 'Fraunces', serif;
-    font-size: 20px;
-    font-weight: 400;
-    color: var(--text);
-    letter-spacing: -0.01em;
-  }
-
-  /* ============ DATA PANEL ============ */
-  .data-panel {
-    background: var(--panel);
-    border-radius: 4px;
-    padding: 28px;
     position: relative;
-    overflow: hidden;
-    color: rgba(255, 255, 255, 0.9);
-    box-shadow:
-      0 30px 60px -20px rgba(0, 0, 0, 0.3),
-      0 0 0 1px rgba(255, 255, 255, 0.04);
+    z-index: 1;
+    mix-blend-mode: multiply;
   }
 
-  .data-panel::before {
+  .monogram {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--text-light);
+    letter-spacing: 0.1em;
+    z-index: 20;
+    opacity: 0.8;
+  }
+
+  /* ============ GALLERY (HORIZONTAL SCROLL) ============ */
+  .gallery-section {
+    position: relative;
+    margin-bottom: 120px;
+  }
+
+  .gallery-scroll {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0 40px 40px;
+  }
+
+  .gallery-scroll::-webkit-scrollbar { display: none; }
+
+  .gallery-card {
+    flex: 0 0 320px;
+    aspect-ratio: 3/4;
+    position: relative;
+    scroll-snap-align: start;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7) contrast(1.1);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .gallery-card::after {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    opacity: 0.08;
+    background: linear-gradient(180deg, transparent 50%, rgba(10, 15, 13, 0.6) 100%);
     pointer-events: none;
-    mix-blend-mode: overlay;
   }
 
-  .panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--line-panel);
-    margin-bottom: 24px;
-    position: relative;
-    z-index: 2;
+  .gallery-card:hover img {
+    filter: brightness(0.8) contrast(1.15);
+    transform: scale(1.05);
   }
 
-  .panel-title {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .panel-live {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent-2);
-  }
-
-  .panel-live-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent-2);
-    box-shadow: 0 0 8px var(--accent-glow);
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.2); }
-  }
-
-  .panel-section {
-    position: relative;
-    z-index: 2;
-    margin-bottom: 24px;
-  }
-
-  .panel-section:last-child { margin-bottom: 0; }
-
-  .panel-section-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.4);
-    margin-bottom: 12px;
-  }
-
-  .chart-container {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid var(--line-panel);
-    border-radius: 2px;
-    padding: 20px;
-    position: relative;
-  }
-
-  .chart-svg {
-    width: 100%;
-    height: 140px;
-    display: block;
-  }
-
-  .bar-chart {
-    display: flex;
-    align-items: flex-end;
-    gap: 6px;
-    height: 80px;
-    padding: 12px 0;
-  }
-
-  .bar {
-    flex: 1;
-    background: linear-gradient(to top, var(--accent), var(--accent-2));
-    border-radius: 1px 1px 0 0;
-    position: relative;
-    transition: opacity 0.3s ease;
-    opacity: 0.7;
-  }
-
-  .bar:hover { opacity: 1; }
-
-  .bar-labels {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    color: rgba(255, 255, 255, 0.4);
-    letter-spacing: 0.1em;
-  }
-
-  .panel-metric {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    padding-top: 20px;
-    border-top: 1px solid var(--line-panel);
-    margin-top: 24px;
-  }
-
-  .metric-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .metric-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.4);
-  }
-
-  .metric-value {
-    font-family: 'Fraunces', serif;
-    font-size: 40px;
-    font-weight: 400;
-    color: var(--paper);
-    letter-spacing: -0.02em;
-    line-height: 1;
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-  }
-
-  .metric-value .unit {
-    font-size: 16px;
-    color: var(--accent-2);
-    font-weight: 400;
-  }
-
-  .metric-trend {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+  .gallery-number {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
-    color: var(--accent-2);
-    padding: 6px 10px;
-    background: rgba(31, 92, 79, 0.1);
-    border: 1px solid rgba(31, 92, 79, 0.2);
-    border-radius: 2px;
+    color: var(--text-light);
+    letter-spacing: 0.1em;
+    z-index: 10;
+    opacity: 0.8;
   }
 
-  @media (max-width: 1024px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
-    .hero { padding: 120px 0 60px; min-height: auto; }
+  @media (max-width: 768px) {
+    .gallery-card { flex: 0 0 260px; }
+    .gallery-scroll { padding: 0 24px 24px; }
+  }
+
+  /* ============ EDITORIAL FRAGMENTS ============ */
+  .editorial-fragments {
+    position: relative;
+    padding: 120px 0;
+    overflow: hidden;
+  }
+
+  .fragment-text {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(80px, 12vw, 180px);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    position: relative;
+    margin-bottom: 40px;
+    mix-blend-mode: multiply;
+  }
+
+  .fragment-text.left {
+    margin-left: -40px;
+  }
+
+  .fragment-text.right {
+    margin-right: -40px;
+    text-align: right;
+  }
+
+  .fragment-text.center {
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .fragment-text { margin: 0 0 24px; text-align: left !important; }
   }
 
   /* ============ SECTIONS ============ */
   section {
-    padding: 120px 0;
     position: relative;
+    padding: 120px 0;
     z-index: 2;
   }
 
@@ -625,43 +352,46 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-bottom: 64px;
+    margin-bottom: 80px;
     gap: 40px;
   }
 
   .section-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
     margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--text-muted);
   }
 
   .section-title {
-    font-family: 'Fraunces', serif;
-    font-weight: 300;
-    font-size: clamp(36px, 4.5vw, 64px);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    max-width: 700px;
-    font-variation-settings: "opsz" 144;
-  }
-
-  .section-title .italic {
-    font-style: italic;
-    color: var(--accent);
-    font-weight: 400;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(48px, 6vw, 96px);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--text-light);
+    text-transform: uppercase;
   }
 
   .section-description {
-    font-family: 'Fraunces', serif;
-    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
     line-height: 1.6;
-    color: var(--text-2);
+    color: var(--text-muted);
     max-width: 400px;
-    font-weight: 300;
     text-align: right;
-    font-variation-settings: "opsz" 144;
+    font-weight: 300;
   }
 
   @media (max-width: 768px) {
@@ -673,346 +403,121 @@
   .services-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
+    gap: 40px;
   }
 
   .service-card {
-    background: var(--paper);
-    padding: 48px 40px;
     position: relative;
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    min-height: 320px;
+    overflow: hidden;
+    border-radius: 2px;
   }
 
-  .service-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
+  .service-image {
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .service-image img {
     width: 100%;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6) contrast(1.1);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .service-card:hover::before { transform: scaleX(1); }
-
-  .service-card:hover {
-    background: var(--paper-2);
-  }
-
-  .service-card:hover .service-icon {
-    transform: rotate(-4deg) scale(1.05);
-    color: var(--accent);
-  }
-
-  .service-card:hover .service-arrow {
-    opacity: 1;
-    transform: translateX(0);
-    color: var(--accent);
-  }
-
-  .service-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+  .service-card:hover .service-image img {
+    filter: brightness(0.7) contrast(1.15);
+    transform: scale(1.05);
   }
 
   .service-number {
+    position: absolute;
+    top: 24px;
+    left: 24px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
-    letter-spacing: 0.18em;
-    color: var(--text-3);
-    font-weight: 500;
+    color: var(--text-light);
+    letter-spacing: 0.1em;
+    z-index: 10;
+    opacity: 0.8;
   }
 
-  .service-icon {
-    width: 48px;
-    height: 48px;
-    color: var(--text-2);
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .service-icon svg {
-    width: 100%;
-    height: 100%;
-    stroke-width: 1;
-  }
-
-  .service-middle {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  .service-content {
+    padding: 0 8px;
   }
 
   .service-name {
-    font-family: 'Fraunces', serif;
-    font-weight: 400;
-    font-size: 36px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 32px;
     line-height: 1;
     letter-spacing: -0.02em;
-    color: var(--text);
-    font-variation-settings: "opsz" 144;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin-bottom: 12px;
   }
 
   .service-desc {
     font-family: 'Inter', sans-serif;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.6;
-    color: var(--text-2);
-    max-width: 400px;
+    color: var(--text-muted);
     font-weight: 300;
-  }
-
-  .service-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-  }
-
-  .service-specs {
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-
-  .service-spec {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .service-spec-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    font-weight: 500;
-  }
-
-  .service-spec-value {
-    font-family: 'Fraunces', serif;
-    font-size: 14px;
-    color: var(--text);
-    font-weight: 500;
-  }
-
-  .service-arrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    opacity: 0;
-    transform: translateX(-8px);
-    transition: all 0.4s ease;
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
 
   @media (max-width: 768px) {
-    .services-grid { grid-template-columns: 1fr; }
-    .service-card { padding: 32px 24px; min-height: auto; }
-    .service-name { font-size: 28px; }
+    .services-grid { grid-template-columns: 1fr; gap: 48px; }
   }
 
-  /* ============ LAB / SECTORS ============ */
-  .lab-section {
-    background: var(--paper-2);
+  /* ============ SECTORS ============ */
+  .sectors-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .sector-item {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 32px 0;
     border-top: 1px solid var(--line);
+    transition: all 0.4s ease;
+    cursor: default;
+  }
+
+  .sector-item:last-child {
     border-bottom: 1px solid var(--line);
   }
 
-  .lab-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
+  .sector-item:hover {
+    padding-left: 16px;
   }
 
-  .lab-content {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
+  .sector-item:hover .sector-name {
+    color: var(--accent);
   }
 
-  .lab-intro {
-    font-family: 'Fraunces', serif;
-    font-size: 18px;
-    line-height: 1.6;
-    color: var(--text-2);
-    font-weight: 300;
-    font-variation-settings: "opsz" 144;
-  }
-
-  .lab-intro strong {
-    color: var(--text);
-    font-weight: 500;
-  }
-
-  .sectors-label {
+  .sector-number {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.18em;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+  }
+
+  .sector-name {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--text-light);
     text-transform: uppercase;
-    color: var(--text-3);
-    font-weight: 500;
-    margin-bottom: 16px;
-  }
-
-  .sectors-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .sector-pill {
-    padding: 10px 18px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    color: var(--text-2);
-    transition: all 0.3s ease;
-    cursor: default;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .sector-pill::before {
-    content: '';
-    width: 4px;
-    height: 4px;
-    background: var(--accent);
-    border-radius: 50%;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .sector-pill:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--paper);
-  }
-
-  .sector-pill:hover::before {
-    opacity: 1;
-    background: var(--paper);
-  }
-
-  .lab-visual {
-    position: relative;
-    aspect-ratio: 1;
-    background: var(--paper-3);
-    border: 1px solid var(--line);
-    overflow: hidden;
-  }
-
-  .lab-visual-inner {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .lab-circle {
-    position: absolute;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-  }
-
-  .lab-circle-1 { width: 80%; height: 80%; }
-  .lab-circle-2 { width: 60%; height: 60%; border-color: var(--accent); opacity: 0.3; }
-  .lab-circle-3 { width: 40%; height: 40%; }
-
-  .lab-center {
-    width: 12px;
-    height: 12px;
-    background: var(--accent);
-    border-radius: 50%;
-    position: relative;
-    z-index: 2;
-    box-shadow: 0 0 20px var(--accent-glow);
-  }
-
-  .lab-crosshair {
-    position: absolute;
-    background: var(--line);
-  }
-
-  .lab-crosshair-h {
-    width: 100%;
-    height: 1px;
-    top: 50%;
-  }
-
-  .lab-crosshair-v {
-    width: 1px;
-    height: 100%;
-    left: 50%;
-  }
-
-  .lab-label {
-    position: absolute;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    font-weight: 500;
-  }
-
-  .lab-label.tl { top: 24px; left: 24px; }
-  .lab-label.br { bottom: 24px; right: 24px; text-align: right; }
-
-  .lab-data-points {
-    position: absolute;
-    inset: 0;
-  }
-
-  .lab-data-point {
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    background: var(--accent);
-    border-radius: 50%;
-    opacity: 0.4;
-  }
-
-  .lab-data-point::after {
-    content: '';
-    position: absolute;
-    inset: -4px;
-    border: 1px solid var(--accent);
-    border-radius: 50%;
-    opacity: 0.3;
-  }
-
-  @media (max-width: 1024px) {
-    .lab-grid { grid-template-columns: 1fr; gap: 48px; }
-    .lab-visual { aspect-ratio: 4/3; }
+    transition: color 0.4s ease;
   }
 
   /* ============ PARTNERS ============ */
-  .partners-section {
-    background: var(--paper-2);
-    border-bottom: 1px solid var(--line);
-  }
-
   .partners-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -1022,32 +527,30 @@
   }
 
   .partner-cell {
-    background: var(--paper);
+    background: rgba(26, 46, 40, 0.3);
     aspect-ratio: 2/1;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.4s ease;
     cursor: pointer;
-    position: relative;
   }
 
   .partner-cell:hover {
-    background: var(--paper-2);
+    background: rgba(26, 46, 40, 0.5);
   }
 
   .partner-cell:hover .partner-name {
-    color: var(--accent);
+    color: var(--text-light);
   }
 
   .partner-name {
-    font-family: 'Fraunces', serif;
-    font-size: 16px;
-    font-weight: 400;
-    color: var(--text-3);
-    letter-spacing: -0.01em;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
     transition: color 0.4s ease;
-    font-variation-settings: "opsz" 144;
   }
 
   @media (max-width: 1024px) {
@@ -1059,181 +562,176 @@
   }
 
   /* ============ QUALITY ============ */
-  .quality-panel {
-    background: var(--panel);
-    border-radius: 4px;
-    padding: 56px;
+  .quality-section {
     position: relative;
-    overflow: hidden;
-    color: rgba(255, 255, 255, 0.9);
-    box-shadow:
-      0 30px 60px -20px rgba(0, 0, 0, 0.2),
-      0 0 0 1px rgba(255, 255, 255, 0.04);
-  }
-
-  .quality-panel::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    opacity: 0.08;
-    pointer-events: none;
-    mix-blend-mode: overlay;
+    padding: 120px 0;
   }
 
   .quality-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 60px;
-    position: relative;
-    z-index: 2;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
   }
 
   .quality-certs {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 48px;
   }
 
   .cert-item {
-    padding: 28px 0;
-    border-top: 1px solid var(--line-panel);
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 24px;
+    gap: 32px;
     transition: all 0.4s ease;
   }
 
   .cert-item:first-child { border-top: none; padding-top: 0; }
 
-  .cert-item:hover { padding-left: 12px; }
-  .cert-item:hover .cert-name { color: var(--accent-2); }
+  .cert-item:hover {
+    padding-left: 16px;
+  }
+
+  .cert-item:hover .cert-name {
+    color: var(--accent);
+  }
 
   .cert-info {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .cert-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.4);
-    font-weight: 500;
-  }
-
-  .cert-name {
-    font-family: 'Fraunces', serif;
-    font-weight: 300;
-    font-size: clamp(36px, 4vw, 56px);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--paper);
-    transition: color 0.4s ease;
-    font-variation-settings: "opsz" 144;
-  }
-
-  .cert-year {
-    font-family: 'Fraunces', serif;
-    font-size: 48px;
-    color: var(--accent-2);
-    font-weight: 400;
-    line-height: 1;
-    font-style: italic;
-    font-variation-settings: "opsz" 144;
-  }
-
-  .quality-content {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-
-  .quality-text {
-    font-family: 'Fraunces', serif;
-    font-size: 17px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.7);
-    font-weight: 300;
-    font-variation-settings: "opsz" 144;
-  }
-
-  .quality-features {
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
+  .cert-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .cert-name {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    transition: color 0.4s ease;
+  }
+
+  .cert-year {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 64px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .quality-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .quality-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .quality-features {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
   .quality-feature {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 12px 0;
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.6);
-    border-bottom: 1px solid var(--line-panel);
+    gap: 20px;
+    padding: 16px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--line);
   }
 
   .quality-feature-mark {
-    width: 20px;
+    width: 24px;
     height: 1px;
-    background: var(--accent-2);
+    background: var(--accent);
     flex-shrink: 0;
   }
 
-  .quality-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 24px;
-    background: var(--accent);
-    color: var(--paper);
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    align-self: flex-start;
-    margin-top: 8px;
-  }
-
-  .quality-cta:hover {
-    background: var(--paper);
-    color: var(--ink);
-  }
-
-  .quality-cta svg {
-    transition: transform 0.3s ease;
-  }
-
-  .quality-cta:hover svg {
-    transform: translateX(3px);
-  }
-
   @media (max-width: 1024px) {
-    .quality-panel { padding: 40px 28px; }
-    .quality-grid { grid-template-columns: 1fr; gap: 40px; }
+    .quality-grid { grid-template-columns: 1fr; gap: 48px; }
     .cert-item { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ============ FLOATING NAV PILL ============ */
+  .nav-pill {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 15, 13, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    z-index: 100;
+    transition: all 0.4s ease;
+  }
+
+  .nav-pill-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  .nav-pill-icon:hover {
+    color: var(--accent);
+  }
+
+  .nav-pill-monogram {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-light);
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 768px) {
+    .nav-pill { bottom: 24px; padding: 10px 20px; gap: 24px; }
   }
 
   /* ============ FOOTER ============ */
   footer {
-    background: var(--paper-3);
-    padding: 80px 0 40px;
-    border-top: 1px solid var(--line);
     position: relative;
+    padding: 120px 0 160px;
+    border-top: 1px solid var(--line);
     z-index: 2;
   }
 
-  .footer-top {
+  .footer-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr 1fr;
     gap: 60px;
-    margin-bottom: 60px;
+    margin-bottom: 80px;
   }
 
   .footer-brand {
@@ -1243,19 +741,13 @@
   }
 
   .footer-tagline {
-    font-family: 'Fraunces', serif;
-    font-weight: 300;
-    font-size: 22px;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    color: var(--text);
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text-light);
+    text-transform: uppercase;
     max-width: 320px;
-    font-variation-settings: "opsz" 144;
-  }
-
-  .footer-tagline .italic {
-    font-style: italic;
-    color: var(--accent);
   }
 
   .footer-col-title {
@@ -1265,15 +757,14 @@
     text-transform: uppercase;
     color: var(--accent);
     margin-bottom: 20px;
-    font-weight: 500;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
 
   .footer-col-title::before {
     content: '';
-    width: 12px;
+    width: 16px;
     height: 1px;
     background: var(--accent);
   }
@@ -1286,74 +777,34 @@
 
   .footer-link {
     font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    color: var(--text-2);
+    font-size: 13px;
+    color: var(--text-muted);
     text-decoration: none;
     transition: color 0.3s ease;
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
 
-  .footer-link:hover { color: var(--accent); }
-
-  .footer-link::before {
-    content: '—';
-    color: var(--text-4);
-    font-size: 10px;
-    transition: color 0.3s ease;
-  }
-
-  .footer-link:hover::before { color: var(--accent); }
+  .footer-link:hover { color: var(--text-light); }
 
   .footer-contact-item {
     font-family: 'Inter', sans-serif;
     font-size: 13px;
-    color: var(--text-2);
+    color: var(--text-muted);
     line-height: 1.6;
   }
 
   .footer-contact-item strong {
-    color: var(--text);
+    color: var(--text-light);
     font-weight: 500;
     display: block;
     margin-bottom: 4px;
-    font-size: 12px;
-    letter-spacing: 0.04em;
+    font-size: 11px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     font-family: 'JetBrains Mono', monospace;
   }
 
-  .footer-social {
-    display: flex;
-    gap: 12px;
-    margin-top: 16px;
-  }
-
-  .footer-social a {
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-2);
-    transition: all 0.3s ease;
-  }
-
-  .footer-social a:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--paper);
-  }
-
-  .footer-social svg {
-    width: 14px;
-    height: 14px;
-  }
-
   .footer-bottom {
-    padding-top: 32px;
+    padding-top: 40px;
     border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
@@ -1367,23 +818,22 @@
     font-size: 10px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--text-3);
-    font-weight: 500;
+    color: var(--text-muted);
   }
 
   @media (max-width: 1024px) {
-    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
   }
 
   @media (max-width: 640px) {
-    .footer-top { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
   }
 
   /* ============ REVEAL ANIMATION ============ */
   .reveal {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(32px);
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .reveal.visible {
@@ -1395,657 +845,51 @@
   .reveal-delay-2 { transition-delay: 0.2s; }
   .reveal-delay-3 { transition-delay: 0.3s; }
   .reveal-delay-4 { transition-delay: 0.4s; }
-
-  /* ============ DIVIDER ============ */
-  .section-divider {
-    height: 1px;
-    background: var(--line);
-    margin: 0 40px;
-  }
-
-  @media (max-width: 768px) {
-    .section-divider { margin: 0 24px; }
-  }
 </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar" id="navbar">
-  <a href="#" class="logo">
-    <div class="logo-mark"></div>
-    <span class="logo-text">Bardella</span>
-  </a>
-
-  <div class="nav-links">
-    <a href="#services" class="nav-link">Serviços</a>
-    <a href="#lab" class="nav-link">Tecnologia</a>
-    <a href="#quality" class="nav-link">Qualidade</a>
-    <a href="#about" class="nav-link">Quem Somos</a>
-    <a href="#contact" class="nav-link">Contato</a>
+<!-- TECHNICAL RULER (RIGHT SIDE) -->
+<div class="technical-ruler">
+  <div class="ruler-label">TOLERÂNCIA</div>
+  <div class="ruler-marks">
+    <div class="ruler-mark">0000</div>
+    <div class="ruler-mark">0900</div>
+    <div class="ruler-mark">1800</div>
+    <div class="ruler-mark">2700</div>
   </div>
-
-  <div class="nav-actions">
-    <a href="#careers" class="btn-outline">
-      <span>Trabalhe Conosco</span>
-    </a>
-    <a href="#contact" class="btn-primary">
-      <span>Fale Conosco</span>
-      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
-    </a>
-  </div>
-
-  <button class="mobile-menu-btn" id="mobileMenuBtn">
-    <span></span><span></span>
-  </button>
-</nav>
-
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#services">Serviços</a>
-  <a href="#lab">Tecnologia</a>
-  <a href="#quality">Qualidade</a>
-  <a href="#about">Quem Somos</a>
-  <a href="#contact">Contato</a>
-  <a href="#careers">Trabalhe Conosco</a>
 </div>
+
+<!-- PARTICLE PATTERN (TOP RIGHT) -->
+<div class="particle-pattern" id="particlePattern"></div>
 
 <!-- HERO -->
 <section class="hero">
   <div class="container">
-    <div class="hero-grid">
-      <div class="hero-content">
-        <div class="hero-label reveal">
-          <span class="label-mark"></span>
-          <span class="label">SOLUÇÕES EM TERMOPLÁSTICOS</span>
-        </div>
-
-        <h1 class="hero-title reveal reveal-delay-1">
-          Solução sob medida<br>
-          em termoplásticos<br>
-          <span class="italic">injetados.</span>
-        </h1>
-
-        <p class="hero-description reveal reveal-delay-2">
-          Desenvolvemos e fabricamos componentes termoplásticos com precisão industrial — da engenharia do molde ao acabamento final. Uma operação integrada para os setores mais exigentes.
-        </p>
-
-        <div class="hero-actions reveal reveal-delay-3">
-          <a href="#contact" class="btn-primary">
-            <span>Solicitar Orçamento</span>
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
-          </a>
-          <a href="#services" class="btn-outline">
-            <span>Nossas Capacidades</span>
-          </a>
-        </div>
-
-        <div class="hero-meta reveal reveal-delay-4">
-          <div class="hero-meta-item">
-            <span class="hero-meta-label">Precisão</span>
-            <span class="hero-meta-value">±0.05mm</span>
-          </div>
-          <div class="hero-meta-item">
-            <span class="hero-meta-label">Local</span>
-            <span class="hero-meta-value">Itupeva / SP</span>
-          </div>
-          <div class="hero-meta-item">
-            <span class="hero-meta-label">Certificação</span>
-            <span class="hero-meta-value">IATF 16949</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- DATA PANEL -->
-      <aside class="data-panel reveal reveal-delay-2">
-        <div class="panel-header">
-          <div class="panel-title">
-            <span>LINHA DE INJEÇÃO</span>
-          </div>
-          <div class="panel-live">
-            <span class="panel-live-dot"></span>
-            <span>LIVE</span>
-          </div>
-        </div>
-
-        <div class="panel-section">
-          <div class="panel-section-label">Controle de Qualidade — 24h</div>
-          <div class="chart-container">
-            <svg class="chart-svg" viewBox="0 0 400 140" preserveAspectRatio="none">
-              <!-- Grid lines -->
-              <line x1="0" y1="35" x2="400" y2="35" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
-              <line x1="0" y1="70" x2="400" y2="70" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
-              <line x1="0" y1="105" x2="400" y2="105" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
-
-              <!-- Area fill -->
-              <path d="M 0,100 L 30,85 L 60,90 L 90,70 L 120,75 L 150,55 L 180,60 L 210,45 L 240,50 L 270,35 L 300,40 L 330,25 L 360,30 L 400,20 L 400,140 L 0,140 Z"
-                    fill="url(#areaGradient)" opacity="0.3"/>
-
-              <!-- Line -->
-              <path d="M 0,100 L 30,85 L 60,90 L 90,70 L 120,75 L 150,55 L 180,60 L 210,45 L 240,50 L 270,35 L 300,40 L 330,25 L 360,30 L 400,20"
-                    fill="none"
-                    stroke="#2a7a68"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"/>
-
-              <!-- Data points -->
-              <circle cx="150" cy="55" r="3" fill="#2a7a68"/>
-              <circle cx="270" cy="35" r="3" fill="#2a7a68"/>
-              <circle cx="400" cy="20" r="3" fill="#2a7a68" stroke="#141414" stroke-width="2"/>
-
-              <defs>
-                <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#2a7a68" stop-opacity="0.4"/>
-                  <stop offset="100%" stop-color="#2a7a68" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-        </div>
-
-        <div class="panel-section">
-          <div class="panel-section-label">Produção por Turno</div>
-          <div class="bar-chart">
-            <div class="bar" style="height: 60%;"></div>
-            <div class="bar" style="height: 75%;"></div>
-            <div class="bar" style="height: 85%;"></div>
-            <div class="bar" style="height: 70%;"></div>
-            <div class="bar" style="height: 90%;"></div>
-            <div class="bar" style="height: 95%;"></div>
-            <div class="bar" style="height: 88%;"></div>
-            <div class="bar" style="height: 92%;"></div>
-          </div>
-          <div class="bar-labels">
-            <span>SEG</span>
-            <span>TER</span>
-            <span>QUA</span>
-            <span>QUI</span>
-            <span>SEX</span>
-            <span>SÁB</span>
-            <span>DOM</span>
-            <span>HOJE</span>
-          </div>
-        </div>
-
-        <div class="panel-metric">
-          <div class="metric-info">
-            <span class="metric-label">Conformidade</span>
-            <div class="metric-value">
-              99.8<span class="unit">%</span>
-            </div>
-          </div>
-          <div class="metric-trend">
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 7L5 3L9 7" stroke="currentColor" stroke-width="1.2"/></svg>
-            <span>+0.3%</span>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <div class="section-label reveal">
-          <span class="label-mark"></span>
-          <span class="label">CAPACIDADES</span>
-        </div>
-        <h2 class="section-title reveal reveal-delay-1">
-          Quatro processos,<br>
-          uma <span class="italic">operação</span> integrada.
-        </h2>
-      </div>
-      <p class="section-description reveal reveal-delay-2">
-        Do desenvolvimento do molde ao acabamento final — controle total em cada etapa do processo produtivo.
+    <div class="hero-content">
+      <p class="hero-intro reveal">
+        Uma indústria moldando peças de precisão desde 1962. Desenvolvimento e fabricação de componentes termoplásticos para os setores mais exigentes.
       </p>
-    </div>
 
-    <div class="services-grid">
-      <!-- 01 INJEÇÃO -->
-      <div class="service-card reveal">
-        <div class="service-top">
-          <span class="service-number">01 / INJEÇÃO</span>
-          <div class="service-icon">
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor">
-              <rect x="8" y="8" width="32" height="32" rx="2"/>
-              <circle cx="24" cy="24" r="6"/>
-              <path d="M24 8v6M24 34v6M8 24h6M34 24h6"/>
-            </svg>
-          </div>
-        </div>
-        <div class="service-middle">
-          <h3 class="service-name">Injeção</h3>
-          <p class="service-desc">Processos de injeção de termoplásticos para produção de componentes e peças industriais de alta precisão dimensional.</p>
-        </div>
-        <div class="service-bottom">
-          <div class="service-specs">
-            <div class="service-spec">
-              <span class="service-spec-label">Pressão</span>
-              <span class="service-spec-value">até 2200t</span>
-            </div>
-            <div class="service-spec">
-              <span class="service-spec-label">Material</span>
-              <span class="service-spec-value">TP / Engenharia</span>
-            </div>
-          </div>
-          <div class="service-arrow">
-            <span>Ver mais</span>
-            <span>→</span>
-          </div>
-        </div>
+      <div class="hero-title-wrapper reveal reveal-delay-1">
+        <h1 class="hero-title">MOLDE</h1>
+        <div class="monogram">B·I</div>
       </div>
 
-      <!-- 02 MONTAGEM -->
-      <div class="service-card reveal reveal-delay-1">
-        <div class="service-top">
-          <span class="service-number">02 / MONTAGEM</span>
-          <div class="service-icon">
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor">
-              <circle cx="16" cy="16" r="6"/>
-              <circle cx="32" cy="16" r="6"/>
-              <circle cx="24" cy="32" r="6"/>
-              <path d="M20 20l4 8M28 20l-4 8"/>
-            </svg>
+      <!-- GALLERY -->
+      <div class="gallery-section reveal reveal-delay-2">
+        <div class="gallery-scroll">
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80" alt="Grânulos de plástico">
+            <div class="gallery-number">01</div>
           </div>
-        </div>
-        <div class="service-middle">
-          <h3 class="service-name">Montagem</h3>
-          <p class="service-desc">Montagem e integração de componentes para entrega de soluções completas e prontas para aplicação final.</p>
-        </div>
-        <div class="service-bottom">
-          <div class="service-specs">
-            <div class="service-spec">
-              <span class="service-spec-label">Tipo</span>
-              <span class="service-spec-value">Manual / Auto</span>
-            </div>
-            <div class="service-spec">
-              <span class="service-spec-label">Integração</span>
-              <span class="service-spec-value">Multi-part</span>
-            </div>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1565514020176-db7939850b34?w=800&q=80" alt="Injetora em operação">
+            <div class="gallery-number">02</div>
           </div>
-          <div class="service-arrow">
-            <span>Ver mais</span>
-            <span>→</span>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80" alt="Molde metálico">
+            <div class="gallery-number">03</div>
           </div>
-        </div>
-      </div>
-
-      <!-- 03 ACABAMENTO -->
-      <div class="service-card reveal">
-        <div class="service-top">
-          <span class="service-number">03 / ACABAMENTO</span>
-          <div class="service-icon">
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor">
-              <path d="M8 32l8-8 8 8 8-8 8 8"/>
-              <path d="M8 40l8-8 8 8 8-8 8 8"/>
-              <path d="M24 8v16"/>
-              <circle cx="24" cy="8" r="3"/>
-            </svg>
-          </div>
-        </div>
-        <div class="service-middle">
-          <h3 class="service-name">Acabamento</h3>
-          <p class="service-desc">Processos de acabamento para garantir qualidade visual e funcional conforme especificações técnicas do cliente.</p>
-        </div>
-        <div class="service-bottom">
-          <div class="service-specs">
-            <div class="service-spec">
-              <span class="service-spec-label">Classe</span>
-              <span class="service-spec-value">A / B</span>
-            </div>
-            <div class="service-spec">
-              <span class="service-spec-label">Tratamento</span>
-              <span class="service-spec-value">Superficial</span>
-            </div>
-          </div>
-          <div class="service-arrow">
-            <span>Ver mais</span>
-            <span>→</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 03 MOLDES -->
-      <div class="service-card reveal reveal-delay-1">
-        <div class="service-top">
-          <span class="service-number">04 / MOLDES</span>
-          <div class="service-icon">
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor">
-              <rect x="10" y="10" width="28" height="28" rx="1"/>
-              <rect x="16" y="16" width="16" height="16" rx="1"/>
-              <path d="M10 10l6 6M38 10l-6 6M10 38l6-6M38 38l-6-6"/>
-            </svg>
-          </div>
-        </div>
-        <div class="service-middle">
-          <h3 class="service-name">Moldes</h3>
-          <p class="service-desc">Desenvolvimento e utilização de moldes voltados à produção de componentes termoplásticos de alta precisão.</p>
-        </div>
-        <div class="service-bottom">
-          <div class="service-specs">
-            <div class="service-spec">
-              <span class="service-spec-label">Engenharia</span>
-              <span class="service-spec-value">CAD / CAM</span>
-            </div>
-            <div class="service-spec">
-              <span class="service-spec-label">Tooling</span>
-              <span class="service-spec-value">In-house</span>
-            </div>
-          </div>
-          <div class="service-arrow">
-            <span>Ver mais</span>
-            <span>→</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LAB / SECTORS -->
-<section id="lab" class="lab-section">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <div class="section-label reveal">
-          <span class="label-mark"></span>
-          <span class="label">TECNOLOGIA & SETORES</span>
-        </div>
-        <h2 class="section-title reveal reveal-delay-1">
-          Laboratórios com<br>
-          tecnologia de <span class="italic">última geração.</span>
-        </h2>
-      </div>
-      <p class="section-description reveal reveal-delay-2">
-        Infraestrutura de engenharia e controle metrológico para garantir precisão em cada componente produzido.
-      </p>
-    </div>
-
-    <div class="lab-grid">
-      <div class="lab-content reveal">
-        <p class="lab-intro">
-          Nossos laboratórios combinam <strong>equipamentos de medição tridimensional</strong>, análise reológica e testes mecânicos para validar cada lote antes da expedição. Uma operação pensada para atender os setores mais exigentes da indústria.
-        </p>
-
-        <div>
-          <div class="sectors-label">Setores Atendidos</div>
-          <div class="sectors-list">
-            <div class="sector-pill">Automotivo</div>
-            <div class="sector-pill">Linha Branca</div>
-            <div class="sector-pill">Eletroeletrônico</div>
-            <div class="sector-pill">Construção Civil</div>
-            <div class="sector-pill">Comunicação</div>
-            <div class="sector-pill">Automação</div>
-            <div class="sector-pill">Ferramentas</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="lab-visual reveal reveal-delay-2">
-        <div class="lab-visual-inner">
-          <div class="lab-crosshair lab-crosshair-h"></div>
-          <div class="lab-crosshair lab-crosshair-v"></div>
-          <div class="lab-circle lab-circle-1"></div>
-          <div class="lab-circle lab-circle-2"></div>
-          <div class="lab-circle lab-circle-3"></div>
-          <div class="lab-center"></div>
-
-          <div class="lab-data-points">
-            <div class="lab-data-point" style="top: 25%; left: 30%;"></div>
-            <div class="lab-data-point" style="top: 40%; left: 70%;"></div>
-            <div class="lab-data-point" style="top: 65%; left: 25%;"></div>
-            <div class="lab-data-point" style="top: 75%; left: 65%;"></div>
-          </div>
-
-          <div class="lab-label tl">LAB / 001<br>METROLOGIA</div>
-          <div class="lab-label br">CALIBRATED<br>ISO 17025</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PARTNERS -->
-<section class="partners-section">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <div class="section-label reveal">
-          <span class="label-mark"></span>
-          <span class="label">FORNECEDORES</span>
-        </div>
-        <h2 class="section-title reveal reveal-delay-1">
-          Nossos <span class="italic">parceiros.</span>
-        </h2>
-      </div>
-      <p class="section-description reveal reveal-delay-2">
-        Parcerias estratégicas com os principais fabricantes globais de resinas termoplásticas e aditivos técnicos.
-      </p>
-    </div>
-
-    <div class="partners-grid">
-      <div class="partner-cell reveal"><span class="partner-name">Partner 01</span></div>
-      <div class="partner-cell reveal reveal-delay-1"><span class="partner-name">Partner 02</span></div>
-      <div class="partner-cell reveal reveal-delay-2"><span class="partner-name">Partner 03</span></div>
-      <div class="partner-cell reveal reveal-delay-3"><span class="partner-name">Partner 04</span></div>
-      <div class="partner-cell reveal reveal-delay-4"><span class="partner-name">Partner 05</span></div>
-      <div class="partner-cell reveal"><span class="partner-name">Partner 06</span></div>
-      <div class="partner-cell reveal reveal-delay-1"><span class="partner-name">Partner 07</span></div>
-      <div class="partner-cell reveal reveal-delay-2"><span class="partner-name">Partner 08</span></div>
-      <div class="partner-cell reveal reveal-delay-3"><span class="partner-name">Partner 09</span></div>
-      <div class="partner-cell reveal reveal-delay-4"><span class="partner-name">Partner 10</span></div>
-      <div class="partner-cell reveal"><span class="partner-name">Partner 11</span></div>
-      <div class="partner-cell reveal reveal-delay-1"><span class="partner-name">Partner 12</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- QUALITY -->
-<section id="quality">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <div class="section-label reveal">
-          <span class="label-mark"></span>
-          <span class="label">SISTEMA DE QUALIDADE</span>
-        </div>
-        <h2 class="section-title reveal reveal-delay-1">
-          Certificações<br>
-          <span class="italic">internacionais.</span>
-        </h2>
-      </div>
-      <p class="section-description reveal reveal-delay-2">
-        Sistemas de gestão da qualidade reconhecidos globalmente, assegurando consistência e rastreabilidade em cada lote.
-      </p>
-    </div>
-
-    <div class="quality-panel reveal">
-      <div class="quality-grid">
-        <div class="quality-certs">
-          <div class="cert-item">
-            <div class="cert-info">
-              <span class="cert-label">Quality Management System</span>
-              <span class="cert-name">ISO 9001</span>
-            </div>
-            <span class="cert-year">2015</span>
-          </div>
-          <div class="cert-item">
-            <div class="cert-info">
-              <span class="cert-label">Automotive Quality System</span>
-              <span class="cert-name">IATF 16949</span>
-            </div>
-            <span class="cert-year">2016</span>
-          </div>
-        </div>
-
-        <div class="quality-content">
-          <p class="quality-text">
-            Produtos fabricados de acordo com sistemas de gestão da qualidade, assegurando consistência dos processos e satisfação dos clientes em cada componente produzido.
-          </p>
-          <div class="quality-features">
-            <div class="quality-feature">
-              <span class="quality-feature-mark"></span>
-              <span>Controle estatístico de processo (CEP)</span>
-            </div>
-            <div class="quality-feature">
-              <span class="quality-feature-mark"></span>
-              <span>PPAP / APQP / FMEA</span>
-            </div>
-            <div class="quality-feature">
-              <span class="quality-feature-mark"></span>
-              <span>Rastreabilidade completa de lote</span>
-            </div>
-            <div class="quality-feature">
-              <span class="quality-feature-mark"></span>
-              <span>Auditorias internas e de fornecedor</span>
-            </div>
-          </div>
-          <a href="#" class="quality-cta">
-            <span>Saiba mais</span>
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer id="contact">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a href="#" class="logo">
-          <div class="logo-mark"></div>
-          <span class="logo-text">Bardella</span>
-        </a>
-        <p class="footer-tagline">
-          Engenharia de precisão em <span class="italic">termoplásticos injetados.</span>
-        </p>
-        <div class="footer-social">
-          <a href="#" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-            </svg>
-          </a>
-          <a href="#" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-              <rect x="2" y="9" width="4" height="12"/>
-              <circle cx="4" cy="4" r="2"/>
-            </svg>
-          </a>
-          <a href="#" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="2" y="2" width="20" height="20" rx="5"/>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="footer-col">
-        <div class="footer-col-title">Navegação</div>
-        <a href="#services" class="footer-link">Serviços</a>
-        <a href="#lab" class="footer-link">Tecnologia</a>
-        <a href="#quality" class="footer-link">Qualidade</a>
-        <a href="#about" class="footer-link">Quem Somos</a>
-      </div>
-
-      <div class="footer-col">
-        <div class="footer-col-title">Contato Comercial</div>
-        <div class="footer-contact-item">
-          <strong>Roberto</strong>
-          roberto@bardella.ind.br
-        </div>
-        <div class="footer-contact-item" style="margin-top: 12px;">
-          <strong>Telefone</strong>
-          (11) 4961-1112
-        </div>
-      </div>
-
-      <div class="footer-col" id="careers">
-        <div class="footer-col-title">Endereço</div>
-        <div class="footer-contact-item">
-          Av. Vice Prefeito<br>
-          Hermenegildo Tonolli, 2535<br>
-          Bairro Santa Fé<br>
-          Itupeva — SP<br>
-          CEP 13295-000
-        </div>
-        <a href="#" class="footer-link" style="margin-top: 16px;">Trabalhe Conosco →</a>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span class="footer-bottom-text">© 2026 BARDELLA — TODOS OS DIREITOS RESERVADOS</span>
-      <span class="footer-bottom-text">ITUPEVA / SP / BRASIL</span>
-      <span class="footer-bottom-text">PRECISÃO INDUSTRIAL DESDE 1962</span>
-    </div>
-  </div>
-</footer>
-
-<script>
-  // ============ NAVBAR SCROLL ============
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) navbar.classList.add('scrolled');
-    else navbar.classList.remove('scrolled');
-  });
-
-  // ============ MOBILE MENU ============
-  const mobileBtn = document.getElementById('mobileMenuBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  mobileBtn.addEventListener('click', () => {
-    mobileMenu.classList.toggle('active');
-  });
-  mobileMenu.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => mobileMenu.classList.remove('active'));
-  });
-
-  // ============ REVEAL ON SCROLL ============
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
-
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-  // ============ SMOOTH SCROLL ============
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', (e) => {
-      const href = a.getAttribute('href');
-      if (href === '#') return;
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-
-  // ============ ANIMATE BARS ON LOAD ============
-  window.addEventListener('load', () => {
-    const bars = document.querySelectorAll('.bar');
-    bars.forEach((bar, i) => {
-      const height = bar.style.height;
-      bar.style.height = '0%';
-      setTimeout(() => {
-        bar.style.transition = 'height 1.2s cubic-bezier(0.4, 0, 0.2, 1)';
-        bar.style.height = height;
-      }, 200 + i * 80);
-    });
-  });
-</script>
-
-</body>
-</html>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1
